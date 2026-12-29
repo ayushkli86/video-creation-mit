@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kinetic Type"
+  short_description: "Direct a short typographic film from four phrases"
+  default_prompt: "Use $vc-type to plan a short film from my brief and compare two openings before creating a draft."

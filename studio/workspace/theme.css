@@ -1,0 +1,155 @@
+/* Application chrome only. The renderers own the color and type in the picture. */
+@font-face {
+  font-family: Geist;
+  src: url(/geist.woff2);
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Mono;
+  src: url(/mono.woff2);
+}
+:root {
+  color-scheme: dark;
+  --vc-black: #080809;
+  --vc-shell: #0e0e10;
+  --vc-work: #121214;
+  --vc-panel: #18181b;
+  --vc-field: #1e1e22;
+  --vc-raised: #242428;
+  --vc-hover: #2d2d32;
+  --vc-rule: #26262a;
+  --vc-border: #343439;
+  --vc-strong: #494950;
+  --vc-fg: #f5f5f7;
+  --vc-label: #cdced6;
+  --vc-dim: #a4a5b0;
+  --vc-blue: #0b72ff;
+  --vc-action: #0969e8;
+  --vc-hover-blue: #0864db;
+  --vc-focus: #65a6ff;
+  --vc-link: #87bbff;
+  --vc-selection: #143d7b;
+  --vc-wash: #10233d;
+  --vc-outline: #28588f;
+  --vc-violet: #5034f9;
+  --vc-approved: #83d6b1;
+  --vc-protected: #f4bf79;
+  --vc-danger: #ffacae;
+  --vc-shadow: 0 16px 48px #0007;
+  --vc-rail: 40px;
+  --vc-sidebar: clamp(193px, 14.8vw, 242px);
+  --vc-bar: 40px;
+  --vc-radius: 6px;
+  --vc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  accent-color: var(--vc-blue);
+  scrollbar-color: var(--vc-strong) transparent;
+}
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--vc-focus);
+  outline-offset: 2px;
+}
+:where(input, textarea) {
+  caret-color: var(--vc-link);
+}
+:where(input, textarea)::placeholder {
+  color: var(--vc-dim);
+  opacity: 1;
+}
+:where(button, a, summary) {
+  touch-action: manipulation;
+}
+:where(a) {
+  text-underline-offset: 0.18em;
+}
+@media (min-width: 1650px) and (min-height: 880px) {
+  :root {
+    --vc-rail: 46px;
+    --vc-bar: 44px;
+  }
+}
+.project-name:has(.name-head) {
+  display: flex;
+  min-width: 0;
+  white-space: pre;
+  overflow: hidden;
+}
+.project-name .name-head {
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: pre;
+}
+.project-name .name-tail {
+  display: flex;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  max-width: 76%;
+  overflow: hidden;
+  white-space: pre;
+}
+::selection {
+  background: var(--vc-selection);
+  color: #fff;
+}
+.vc-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: var(--vc-shell);
+  border-right: 1px solid var(--vc-rule);
+  padding: 0 0 8px;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.vc-rail :is(button, a) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 31px;
+  min-height: 31px;
+  padding: 0;
+  color: var(--vc-label);
+  border: 0;
+  border-radius: var(--vc-radius);
+  background: none;
+  --size: 15px;
+  transition:
+    background-color 120ms var(--vc-ease),
+    color 120ms var(--vc-ease);
+}
+.vc-rail :is(button, a):hover {
+  color: #fff;
+  background: var(--vc-raised);
+}
+.vc-rail :is(button, a)[aria-current] {
+  color: #fff;
+  background: var(--vc-field);
+}
+.vc-rail .rail-home {
+  height: var(--vc-bar);
+  margin-bottom: 1px;
+}
+.vc-rail img {
+  width: 17px;
+  height: 17px;
+}
+.vc-rail .rail-break {
+  height: 1px;
+  flex: none;
+  width: 18px;
+  background: var(--vc-border);
+  margin: 4px 0;
+}
+.vc-rail :is(a, button):focus-visible {
+  outline: 2px solid var(--vc-focus);
+  outline-offset: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.vc-rail, #workspace, #dialog, #rail, #layout, #window, #top, #cut)
+    :is(button, a, input, select, textarea) {
+    transition: none;
+  }
+}

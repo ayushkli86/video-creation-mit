@@ -1,0 +1,751 @@
+/* Calendar surface only. Loaded after shell.css. */
+#workspace-panel [data-panel="calendar"] {
+  --cal-amber: #e8b15a;
+  --cal-amber-ink: #ffd39d;
+  --cal-ok: #8fbf9a;
+  --cal-mute: #b7b8c2;
+  --cal-stick: 0px;
+  gap: 12px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0 0 8px;
+  background: var(--vc-black);
+  border-bottom: 1px solid var(--vc-rule);
+}
+
+#workspace-panel [data-panel="calendar"] .cal-controls,
+#workspace-panel [data-panel="calendar"] .cal-meta,
+#workspace-panel [data-panel="calendar"] .cal-channel-row,
+#workspace-panel [data-panel="calendar"] .cal-filters,
+#workspace-panel [data-panel="calendar"] .cal-switch,
+#workspace-panel [data-panel="calendar"] .cal-modes,
+#workspace-panel [data-panel="calendar"] .cal-zone,
+#workspace-panel [data-panel="calendar"] .cal-explainer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-controls h2 {
+  flex: 1 1 180px;
+  margin: 0;
+  font:
+    555 16px/1.2 Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--vc-fg);
+}
+
+#workspace-panel [data-panel="calendar"] .cal-switch,
+#workspace-panel [data-panel="calendar"] .cal-modes {
+  gap: 4px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-mode,
+#workspace-panel [data-panel="calendar"] .cal-filter {
+  min-height: 32px;
+  padding: 5px 9px;
+  font-size: 12px;
+  color: var(--vc-label);
+  background: var(--vc-panel);
+  border: 1px solid var(--vc-border);
+}
+
+#workspace-panel [data-panel="calendar"] .cal-mode[aria-pressed="true"],
+#workspace-panel [data-panel="calendar"] .cal-filter[aria-pressed="true"] {
+  background: var(--vc-wash);
+  color: var(--vc-fg);
+  border-color: var(--vc-outline);
+}
+
+#workspace-panel [data-panel="calendar"] .cal-filter .logo,
+#workspace-panel [data-panel="calendar"] .cal-clock .logo,
+#workspace-panel [data-panel="calendar"] .cal-dest .logo {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-meta {
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-private,
+#workspace-panel [data-panel="calendar"] .cal-zone-readout,
+#workspace-panel [data-panel="calendar"] .cal-review-banner {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--vc-label);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-private {
+  color: var(--vc-fg);
+}
+
+#workspace-panel [data-panel="calendar"] .cal-zone-readout strong {
+  font-weight: 555;
+  color: var(--vc-fg);
+}
+
+#workspace-panel [data-panel="calendar"] .cal-review-banner {
+  color: var(--cal-amber-ink);
+}
+
+#workspace-panel [data-panel="calendar"] .cal-zone {
+  position: relative;
+  flex: 0 1 220px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-zone > span {
+  position: absolute;
+  left: 10px;
+  color: var(--vc-label);
+  pointer-events: none;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-zone select {
+  padding-left: 32px;
+  background: var(--vc-panel);
+  font-size: 12px;
+  min-height: 32px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-explainer {
+  justify-content: space-between;
+  padding-top: 2px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-explainer button {
+  color: var(--vc-link);
+}
+
+#workspace-panel [data-panel="calendar"] .ws-week.cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--vc-border);
+  border-radius: 8px;
+  background: var(--vc-border);
+  overflow: visible;
+}
+
+#workspace-panel [data-panel="calendar"] .ws-day.cal-day {
+  min-width: 0;
+  padding: 0;
+  gap: 0;
+  min-height: 220px;
+  border: none;
+  border-radius: 0;
+  background: var(--vc-work);
+}
+
+#workspace-panel [data-panel="calendar"] .cal-date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 10px 9px;
+  border-bottom: 1px solid var(--vc-rule);
+  background: var(--vc-panel);
+  color: var(--vc-label);
+  font-size: 12px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-date time {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  font:
+    555 16px/1 Mono,
+    monospace;
+  color: var(--vc-fg);
+  border-radius: 4px;
+  background: transparent;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-today {
+  font:
+    525 10px/1 Geist,
+    system-ui,
+    sans-serif;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  color: var(--vc-fg);
+  border: 1px solid var(--vc-strong);
+  border-radius: 3px;
+  padding: 3px 5px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-day[aria-current="date"] {
+  background: var(--vc-work);
+  box-shadow: none;
+}
+
+#workspace-panel
+  [data-panel="calendar"]
+  .cal-day[aria-current="date"]
+  .cal-date {
+  color: var(--vc-fg);
+  background: var(--vc-panel);
+}
+
+#workspace-panel
+  [data-panel="calendar"]
+  .cal-day[aria-current="date"]
+  .cal-date
+  time {
+  background: transparent;
+  color: var(--vc-fg);
+  box-shadow: inset 0 0 0 1px var(--vc-fg);
+}
+
+#workspace-panel [data-panel="calendar"] .cal-day.cal-current,
+#workspace-panel [data-panel="calendar"] .cal-day.cal-target {
+  box-shadow: inset 0 0 0 1px var(--vc-blue);
+}
+
+#workspace-panel [data-panel="calendar"] .cal-day .cal-slots {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 6px;
+  padding: 8px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-add {
+  margin: 0 8px 8px;
+  min-height: 32px;
+  font-size: 12px;
+  border: 1px dashed var(--vc-border);
+  color: var(--vc-dim);
+}
+
+#workspace-panel [data-panel="calendar"] .cal-add:enabled:hover {
+  border-color: var(--vc-blue);
+  color: var(--vc-link);
+  background: #0b72ff12;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-entry {
+  min-width: 0;
+  background: var(--vc-field);
+  border: 1px solid var(--vc-border);
+  color: var(--vc-fg);
+  overflow: hidden;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-day .cal-entry {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  grid-template-rows: auto;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 6px 7px 7px;
+}
+
+#workspace-panel
+  [data-panel="calendar"]
+  .cal-entry:is([aria-current="true"], :enabled:hover) {
+  border-color: var(--vc-blue);
+  background: var(--vc-wash);
+}
+
+#workspace-panel [data-panel="calendar"] .cal-entry[aria-current="true"] {
+  outline: 1px solid var(--vc-blue);
+  outline-offset: 0;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-mini {
+  display: block;
+  background: var(--vc-work);
+  overflow: hidden;
+  min-height: 100%;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-mini img {
+  display: block;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  min-height: 52px;
+  aspect-ratio: 1;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-clock,
+#workspace-panel [data-panel="calendar"] .cal-dest {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-network,
+#workspace-panel [data-panel="calendar"] .cal-dest b {
+  min-width: 0;
+  font-weight: 535;
+  font-size: 12px;
+  line-height: 1.25;
+  white-space: normal;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-entry time,
+#workspace-panel [data-panel="calendar"] .cal-clock time,
+#workspace-panel [data-panel="calendar"] .cal-hours time,
+#workspace-panel [data-panel="calendar"] .cal-date time {
+  font-family: Mono, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-clock time,
+#workspace-panel [data-panel="calendar"] .cal-entry time {
+  font:
+    500 12px/1.2 Mono,
+    monospace;
+  color: var(--vc-fg);
+  white-space: nowrap;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-summary {
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--vc-label);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  padding: 0;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-day .cal-summary:empty {
+  display: none;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cal-mute);
+  font-size: 11.5px;
+  line-height: 1.2;
+  padding: 0;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-state::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  box-sizing: border-box;
+}
+
+#workspace-panel
+  [data-panel="calendar"]
+  .cal-state[data-state="draft"]::before {
+  border: 1px solid currentColor;
+  background: transparent;
+}
+
+#workspace-panel
+  [data-panel="calendar"]
+  .cal-state[data-state="reminder"]::before {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+}
+
+#workspace-panel
+  [data-panel="calendar"]
+  .cal-state[data-state="rehearsal"]::before {
+  background: currentColor;
+  transform: rotate(45deg);
+  width: 6px;
+  height: 6px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-state[data-state="review"],
+#workspace-panel [data-panel="calendar"] .cal-review .cal-state {
+  color: var(--cal-amber-ink);
+}
+
+#workspace-panel
+  [data-panel="calendar"]
+  .cal-state[data-state="review"]::before {
+  background: var(--cal-amber);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  width: 8px;
+  height: 7px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-state[data-state="done"]::before,
+#workspace-panel
+  [data-panel="calendar"]
+  .cal-state[data-state="rehearsed"]::before {
+  background: var(--cal-ok);
+  border-radius: 1px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-state[data-state="done"],
+#workspace-panel [data-panel="calendar"] .cal-state[data-state="rehearsed"] {
+  color: var(--cal-ok);
+}
+
+#workspace-panel [data-panel="calendar"] .cal-state[data-state="cancelled"] {
+  color: var(--vc-dim);
+  text-decoration: line-through;
+}
+
+#workspace-panel
+  [data-panel="calendar"]
+  .cal-state[data-state="cancelled"]::before {
+  width: 8px;
+  height: 1px;
+  background: currentColor;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-list {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#workspace-panel [data-panel="calendar"] .cal-list h3 {
+  margin: 4px 0 2px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-list .cal-entry {
+  display: grid;
+  grid-template-columns: 48px auto minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+  align-items: center;
+  justify-content: start;
+  gap: 10px 12px;
+  padding: 8px 12px 8px 8px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-list .cal-mini img {
+  min-height: 48px;
+  aspect-ratio: 1;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-list .cal-summary {
+  max-width: none;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-list .cal-state {
+  margin-left: auto;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-edit,
+#workspace-panel [data-panel="calendar"] .cal-detail,
+#workspace-panel [data-panel="calendar"] .cal-move {
+  scroll-margin-top: 12px;
+}
+
+#workspace-panel [data-panel="calendar"] .cal-move .cal-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1110px) {
+  #workspace-panel [data-panel="calendar"] .cal-filter,
+  #workspace-panel [data-panel="calendar"] .cal-mode {
+    padding: 5px 7px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-date {
+    padding: 8px 6px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-day .cal-slots {
+    padding: 5px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-controls h2 {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 970px) {
+  #workspace-panel [data-panel="calendar"] .ws-week.cal-week {
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--vc-work);
+    gap: 0;
+  }
+  #workspace-panel [data-panel="calendar"] .ws-day.cal-day {
+    min-height: 58px;
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr) 44px;
+    align-items: stretch;
+    border-top: 1px solid var(--vc-rule);
+  }
+  #workspace-panel [data-panel="calendar"] .cal-date {
+    align-self: stretch;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    border-bottom: 0;
+    border-right: 1px solid var(--vc-rule);
+    padding: 10px 8px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-add {
+    margin: 6px;
+    min-height: 36px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-day .cal-entry {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    min-height: 48px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-mini {
+    display: block;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-hours,
+  #workspace-panel [data-panel="calendar"] .cal-slot:not(.occupied) {
+    display: none;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-slot.occupied {
+    display: grid;
+    gap: 4px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-fields,
+  #workspace-panel [data-panel="calendar"] .cal-move .cal-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #workspace-panel [data-panel="calendar"] .cal-list .cal-entry {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "mini time state"
+      "mini dest dest"
+      "mini summary summary";
+  }
+  #workspace-panel [data-panel="calendar"] .cal-list .cal-mini {
+    grid-area: mini;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-list .cal-entry > time {
+    grid-area: time;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-list .cal-dest {
+    grid-area: dest;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-list .cal-summary {
+    grid-area: summary;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-list .cal-state {
+    grid-area: state;
+    margin: 0;
+  }
+}
+
+@media (max-width: 580px) {
+  #workspace-panel [data-panel="calendar"] .cal-fields,
+  #workspace-panel [data-panel="calendar"] .cal-move .cal-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #workspace-panel [data-panel="calendar"] .cal-controls {
+    gap: 6px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-controls .primary,
+  #workspace-panel [data-panel="calendar"] .cal-controls .surface {
+    min-height: 36px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-filter,
+  #workspace-panel [data-panel="calendar"] .cal-mode {
+    min-height: 36px;
+    font-size: 12px;
+  }
+  #workspace-panel [data-panel="calendar"] .ws-day.cal-day {
+    grid-template-columns: 64px minmax(0, 1fr) 40px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-zone {
+    flex: 1 1 100%;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-today {
+    display: none;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-date time {
+    min-width: 24px;
+  }
+}
+
+/* Shared hour rows keep two posts at the same time from colliding. */
+@media (min-width: 971px) {
+  #workspace-panel [data-panel="calendar"] .ws-week.cal-week {
+    --cal-width: 56px;
+    grid-template-columns: var(--cal-width) repeat(7, minmax(0, 1fr));
+    grid-template-rows:
+      44px repeat(var(--hours), minmax(clamp(46px, 5.8vh, 68px), auto))
+      auto;
+    border-radius: 8px;
+    gap: 0;
+    align-items: stretch;
+    background: var(--vc-work);
+  }
+  #workspace-panel [data-panel="calendar"] .ws-day.cal-day,
+  #workspace-panel [data-panel="calendar"] .cal-hours {
+    grid-row: 1 / -1;
+    display: grid;
+    grid-template-rows: subgrid;
+    align-content: stretch;
+    min-height: 0;
+    border-left: 1px solid var(--vc-rule);
+  }
+  #workspace-panel [data-panel="calendar"] .cal-hours {
+    border-left: none;
+    background: var(--vc-panel);
+    color: var(--vc-label);
+  }
+  #workspace-panel [data-panel="calendar"] .cal-hours > * {
+    font:
+      11px Mono,
+      monospace;
+    display: grid;
+    place-items: center;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-hours time {
+    border-top: 1px solid var(--vc-rule);
+  }
+  #workspace-panel [data-panel="calendar"] .cal-origin {
+    color: var(--vc-label);
+    justify-self: center;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-day .cal-slots {
+    display: contents;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-date {
+    position: sticky;
+    top: var(--cal-stick, 0px);
+    z-index: 2;
+    padding: 8px 8px;
+    border: 0;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-slot {
+    border-top: 1px solid var(--vc-rule);
+    position: relative;
+    display: grid;
+    align-content: center;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 4px;
+    gap: 4px;
+    min-width: 0;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-slot.occupied {
+    align-content: stretch;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-slot.drop-here {
+    background: var(--vc-wash);
+    outline: 1px solid var(--vc-blue);
+    outline-offset: -1px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-book {
+    position: absolute;
+    inset: 2px;
+    max-width: none;
+    min-height: 0;
+    background: transparent;
+    color: transparent;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-book:enabled:hover,
+  #workspace-panel [data-panel="calendar"] .cal-book:focus-visible {
+    background: #ffffff08;
+    color: var(--vc-blue);
+  }
+  #workspace-panel [data-panel="calendar"] .cal-add {
+    margin: 5px 6px 6px;
+    min-height: 28px;
+    border: 0;
+    background: #ffffff04;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-day .cal-entry {
+    min-height: 58px;
+    height: 100%;
+    background: var(--vc-raised);
+    border-color: var(--vc-strong);
+    border-radius: 5px;
+  }
+  #workspace-panel
+    [data-panel="calendar"]
+    .cal-day
+    .cal-entry[draggable="true"] {
+    cursor: grab;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-day .cal-entry.dragging {
+    opacity: 0.42;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-day .cal-mini {
+    height: 64px;
+    max-height: 64px;
+    min-height: 0;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-day .cal-mini img {
+    min-height: 0;
+    height: 64px;
+    aspect-ratio: auto;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-day .cal-entry {
+    height: auto;
+    min-height: 64px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-day .cal-summary {
+    display: none;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-copy {
+    align-content: center;
+    gap: 2px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-network {
+    font-size: 11px;
+    color: var(--vc-label);
+  }
+}
+
+@media (min-width: 971px) and (max-width: 1140px) {
+  #workspace-panel [data-panel="calendar"] .ws-week.cal-week {
+    --cal-width: 44px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-hours > * {
+    font-size: 10px;
+  }
+  #workspace-panel [data-panel="calendar"] .cal-day .cal-entry {
+    grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+}
+
+@media (min-width: 1280px) {
+  #workspace-panel [data-panel="calendar"] .cal-day .cal-entry {
+    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+}

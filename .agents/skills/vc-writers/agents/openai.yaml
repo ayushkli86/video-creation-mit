@@ -1,0 +1,4 @@
+interface:
+  display_name: "Compare Local Writers"
+  short_description: "Compare two local scripts on the same brief"
+  default_prompt: "Use $vc-writers to compare two installed Ollama models for my video brief and recommend a cut before creating a project."

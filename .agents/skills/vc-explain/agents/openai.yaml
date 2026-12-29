@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Explainer"
+  short_description: "Connect one observed effect to a visible cause"
+  default_prompt: "Use $vc-explain to plan a short film from my brief and compare two openings before creating a draft."

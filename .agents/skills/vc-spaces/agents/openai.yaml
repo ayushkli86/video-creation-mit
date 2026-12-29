@@ -1,0 +1,4 @@
+interface:
+  display_name: "Space and Light"
+  short_description: "Design an architectural walk with a clear route"
+  default_prompt: "Use $vc-spaces to plan a short film from my brief and compare two openings before creating a draft."

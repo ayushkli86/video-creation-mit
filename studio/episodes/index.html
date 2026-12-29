@@ -1,0 +1,1002 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <title>Episodes · Video Creation</title>
+    <link rel="icon" href="/episodes/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/workspace/theme.css" />
+    <link rel="stylesheet" href="/episodes/screen.css" />
+    <link rel="stylesheet" href="/episodes/timeline.css" />
+    <link rel="stylesheet" href="/workspace/shell.css" />
+    <link rel="stylesheet" href="/workspace/palette.css" />
+    <link rel="stylesheet" href="/workspace/motion.css" />
+    <link rel="stylesheet" href="/workspace/brand.css" />
+    <link rel="stylesheet" href="/workspace/footage.css" />
+    <link rel="stylesheet" href="/episodes/studio.css" />
+    <link rel="stylesheet" href="/episodes/films.css" />
+    <link rel="stylesheet" href="/episodes/narration.css" />
+    <link rel="stylesheet" href="/episodes/montage.css" />
+    <link rel="stylesheet" href="/episodes/revisions.css" />
+    <link rel="stylesheet" href="/episodes/delivery.css" />
+    <link rel="stylesheet" href="/workspace/channels.css" />
+    <link rel="stylesheet" href="/workspace/calendar.css" />
+    <link rel="stylesheet" href="/workspace/analytics.css" />
+    <link rel="stylesheet" href="/workspace/precision.css" />
+  </head>
+  <body>
+    <header id="top">
+      <button
+        id="library-toggle"
+        class="square"
+        data-icon="panel-left"
+        aria-label="Project and tools"
+        aria-controls="library"
+        aria-expanded="false"
+      ></button>
+      <a class="brand" href="/home" aria-label="Video Creation home">
+        <img width="34" height="34" src="/episodes/mark.svg" alt="" />
+        <span>Video Creation</span>
+      </a>
+      <span class="divider"></span>
+      <label id="episode-file">
+        <input
+          id="episode-name"
+          aria-label="Episode name"
+          maxlength="80"
+          placeholder="New episode"
+          disabled
+        />
+        <span id="episode-label" aria-hidden="true"></span>
+      </label>
+      <span id="saved" role="status">Local</span>
+      <nav id="modes" aria-label="Workspace">
+        <button id="home-mode" data-icon="panels-top-left" aria-current="page">
+          Studio
+        </button>
+        <button data-tool="ideas" data-icon="notebook-pen">Plan</button>
+        <button data-tool="calendar" data-icon="calendar-days">Calendar</button>
+        <button data-tool="results" data-icon="chart-no-axes-column">
+          Results
+        </button>
+      </nav>
+      <div class="space"></div>
+      <button
+        id="commands"
+        data-icon="search"
+        aria-label="Search commands"
+        title="Search commands or go to a frame"
+      >
+        <kbd>⌘ K</kbd>
+      </button>
+      <span class="divider"></span>
+      <button
+        id="undo"
+        data-icon="undo-2"
+        class="square"
+        aria-label="Undo"
+        title="Undo · ⌘Z"
+        disabled
+      ></button>
+      <button
+        id="redo"
+        data-icon="redo-2"
+        class="square"
+        aria-label="Redo"
+        title="Redo · ⇧⌘Z"
+        disabled
+      ></button>
+      <button
+        id="delivery-preview"
+        class="surface"
+        data-icon="smartphone"
+        title="Preview posts"
+        aria-label="Preview posts"
+      >
+        <span>Preview<span class="preview-tail"> posts</span></span>
+      </button>
+      <button
+        id="export"
+        data-icon="arrow-up-from-line"
+        class="primary"
+        disabled
+      >
+        Export
+      </button>
+    </header>
+    <nav id="instruments" class="vc-rail" aria-label="Studio tools">
+      <button
+        id="media"
+        data-icon="folder-closed"
+        aria-pressed="true"
+        title="Toggle episode library"
+      >
+        Media
+      </button>
+      <button data-tool="brand" data-icon="swatch-book">Brand</button>
+      <button data-tool="speech" data-icon="audio-lines">Cuts</button>
+      <button data-tool="motion" data-icon="spline">Motion</button>
+      <button data-tool="notes" data-icon="message-square">Notes</button>
+      <button data-tool="copy" data-icon="letter-text">Copy</button>
+      <span class="rail-break"></span>
+      <button data-tool="accounts" data-icon="panels-top-left">Channels</button>
+      <button data-tool="ai" data-icon="plug">Agents</button>
+      <div class="space"></div>
+      <button
+        data-tool="settings"
+        data-icon="settings-2"
+        title="All tools and workspace settings"
+      >
+        Tools
+      </button>
+    </nav>
+    <div id="layout">
+      <aside id="library" aria-label="Episode library">
+        <div class="rail-section">
+          <div class="rail-title project-heading">
+            <h2>Project</h2>
+            <button
+              id="switch-project"
+              data-icon="chevrons-up-down"
+              class="quiet"
+              title="Open a different project"
+              aria-label="Switch project"
+            ></button
+            ><span class="space"></span
+            ><button
+              id="demo"
+              data-icon="clapperboard"
+              class="square"
+              title="Open a sample"
+              aria-label="Open a sample"
+            ></button
+            ><button
+              id="close-rail"
+              class="square"
+              data-icon="x"
+              aria-label="Close library"
+            ></button>
+          </div>
+          <div class="import-row">
+            <button id="import" class="quiet" data-icon="plus">Import</button>
+            <button
+              data-tool="storyboard"
+              id="script-tool"
+              class="quiet"
+              data-icon="clapperboard"
+            >
+              Script to video
+            </button>
+            <button
+              id="plan"
+              class="surface square"
+              data-icon="notebook-pen"
+              title="Plan a recording"
+              aria-label="Plan a recording"
+            ></button>
+          </div>
+          <input
+            type="file"
+            id="file"
+            accept=".mov,.mp4,video/mp4,video/quicktime"
+            hidden
+          />
+          <div id="projects"></div>
+        </div>
+        <section id="outputs" class="rail-section" hidden>
+          <div class="rail-title">
+            <h2>Destinations</h2>
+            <span id="approved-count"></span>
+          </div>
+          <div id="channels"></div>
+        </section>
+        <section id="feel" class="rail-section" hidden>
+          <div class="rail-title">
+            <h2>Title motion</h2>
+            <output id="feel-name">Custom</output>
+          </div>
+          <div id="feel-pad">
+            <canvas
+              id="feel-map"
+              role="slider"
+              aria-label="Title motion. Left and right change speed. Up and down change movement."
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="50"
+              tabindex="0"
+            ></canvas>
+            <span class="slow">Slow</span><span class="quick">Fast</span>
+            <span class="bold">Expressive</span><span class="calm">Subtle</span>
+          </div>
+          <div class="feel-controls" id="feel-controls">
+            <button
+              id="feel-reset"
+              class="quiet"
+              data-icon="rotate-ccw"
+              disabled
+              title="Discard motion preview"
+              aria-label="Discard motion preview"
+            ></button
+            ><button id="feel-play" class="quiet" data-icon="play">Play</button
+            ><span class="space"></span
+            ><button
+              id="feel-compare"
+              class="quiet"
+              data-icon="git-compare-arrows"
+              disabled
+            >
+              Review style
+            </button>
+          </div>
+          <p id="feel-hint" class="hint"></p>
+        </section>
+        <div class="space"></div>
+        <div class="composer-wrap">
+          <form id="composer">
+            <div class="composer-head">
+              <span data-icon="audio-lines">Director</span
+              ><button
+                type="button"
+                class="quiet"
+                id="agent"
+                data-icon="plug"
+                title="Create an MCP brief"
+              >
+                MCP
+              </button>
+            </div>
+            <textarea
+              id="instruction"
+              rows="2"
+              maxlength="800"
+              aria-label="Direction for this version"
+              placeholder="Try “Move the title up 5%”"
+              required
+            ></textarea>
+            <div class="composer-base">
+              <button
+                type="button"
+                id="agent-examples"
+                class="quiet"
+                data-icon="chevron-down"
+              >
+                Examples
+              </button>
+              <button
+                type="submit"
+                id="direct"
+                data-icon="arrow-up"
+                aria-label="Preview change or prepare a brief"
+              >
+                Preview
+              </button>
+            </div>
+          </form>
+        </div>
+        <div class="rail-bottom">
+          <button
+            id="deliveries"
+            data-icon="folder-down"
+            disabled
+            title="Export history"
+          >
+            Exports
+          </button>
+          <a
+            class="link-button"
+            id="motion"
+            href="/motion"
+            title="Open the layer editor"
+            data-icon="orbit"
+            >Layers</a
+          >
+          <button
+            id="shortcuts"
+            class="square"
+            data-icon="keyboard"
+            aria-label="Keyboard shortcuts"
+            title="Keyboard shortcuts"
+          ></button>
+        </div>
+        <nav class="mobile-tools" aria-label="More tools">
+          <a class="link-button" data-icon="house" href="/home">Home</a>
+          <button id="find-tool" data-icon="search">All tools</button>
+          <button data-tool="ideas" data-icon="notebook-pen">Plan</button>
+          <button data-tool="motion" data-icon="spline">Motion</button>
+          <button data-tool="calendar" data-icon="calendar-days">
+            Calendar
+          </button>
+          <button data-tool="results" data-icon="chart-no-axes-column">
+            Results
+          </button>
+        </nav>
+      </aside>
+      <div id="curtain" hidden></div>
+      <main>
+        <section id="welcome" class="empty">
+          <div id="welcome-mark" data-icon="clapperboard"></div>
+          <h1 id="welcome-title">Opening your library…</h1>
+          <p id="welcome-detail">Your recordings stay on this computer.</p>
+          <div id="welcome-actions" hidden>
+            <button id="first-import" class="primary" data-icon="plus">
+              Import recording
+            </button>
+            <button id="first-demo" data-icon="play" class="surface">
+              Try the sample
+            </button>
+          </div>
+        </section>
+        <section id="monitor" hidden>
+          <div class="viewer-toolbar">
+            <button
+              class="channel-title"
+              id="channel-title"
+              title="Choose a destination"
+              aria-haspopup="dialog"
+            >
+              <i id="channel-logo"></i><strong id="channel-name"></strong
+              ><span data-icon="chevron-down"></span>
+            </button>
+            <span id="ratio" class="micro"></span>
+            <button type="button" id="review-status" hidden></button>
+            <div class="space"></div>
+            <button
+              type="button"
+              id="view-options"
+              class="square"
+              data-icon="sliders-horizontal"
+              aria-controls="view-tools"
+              aria-expanded="false"
+              aria-label="Picture tools"
+            ></button>
+            <div id="view-tools" role="group" aria-label="Picture tools">
+              <button
+                id="focus-mode"
+                data-icon="panel-bottom-close"
+                aria-pressed="false"
+                aria-keyshortcuts="Shift+F"
+                aria-label="Review picture with compact timeline"
+                title="Review picture · Shift F"
+              >
+                <span>Review picture</span>
+              </button>
+              <button
+                id="safe-toggle"
+                class="square"
+                data-icon="scan-line"
+                title="Safe area guides"
+                aria-label="Show safe areas"
+                aria-pressed="false"
+              >
+                <span>Safe areas</span>
+              </button>
+              <button
+                id="annotate"
+                class="square"
+                data-icon="message-square-plus"
+                title="Pin a review note"
+                aria-label="Pin a review note"
+                aria-pressed="false"
+              >
+                <span>Pin a note</span>
+              </button>
+            </div>
+            <button id="flip" hidden aria-pressed="false">Show before</button>
+            <button
+              id="compare"
+              data-icon="columns-2"
+              aria-pressed="false"
+              title="Compare saved revisions"
+              disabled
+            >
+              History
+            </button>
+          </div>
+          <div id="stage">
+            <video id="source" playsinline preload="auto" hidden></video>
+            <div class="version" id="past" hidden>
+              <div class="surface-frame">
+                <canvas
+                  id="before"
+                  width="1080"
+                  height="1920"
+                  aria-label="Earlier version"
+                ></canvas>
+              </div>
+              <span class="version-name" id="before-label"></span>
+            </div>
+            <div class="version" id="present">
+              <div class="surface-frame">
+                <canvas
+                  id="viewer"
+                  width="1080"
+                  height="1920"
+                  aria-label="Current video. Click the title or press T to edit. Drag to reposition."
+                ></canvas>
+                <div id="safe-overlay" hidden><span>Safe area</span></div>
+                <div id="snap-lines" aria-hidden="true"></div>
+                <div id="selection" hidden><span id="pose-label"></span></div>
+                <div id="pins"></div>
+              </div>
+              <span class="version-name" id="after-label" hidden></span>
+            </div>
+            <button
+              id="preview-label"
+              data-icon="rotate-ccw"
+              title="Return to the saved title"
+            >
+              Style preview · Reset
+            </button>
+            <span id="pin-tip" hidden
+              >Click the picture to pin a note · Esc to cancel</span
+            >
+            <div id="media-state" hidden role="status"></div>
+          </div>
+          <div id="transport">
+            <div class="times">
+              <output id="time">00:00:00</output> <span id="total"></span>
+            </div>
+            <div class="shuttle">
+              <button
+                id="back"
+                class="square"
+                data-icon="skip-back"
+                aria-label="Go to cut start"
+              ></button>
+              <button
+                id="prev"
+                class="square"
+                data-icon="chevron-left"
+                aria-label="Previous frame"
+              ></button>
+              <button
+                id="play"
+                class="square"
+                data-icon="play"
+                aria-label="Play"
+                title="Play or pause · Space"
+              ></button>
+              <button
+                id="next"
+                class="square"
+                data-icon="chevron-right"
+                aria-label="Next frame"
+              ></button>
+              <button
+                id="forward"
+                class="square"
+                data-icon="skip-forward"
+                aria-label="Go to cut end"
+              ></button>
+              <span class="shuttle-rule"></span>
+              <button
+                id="quick-title"
+                class="square"
+                data-icon="type"
+                title="Edit text on the picture · T"
+                aria-label="Edit text on the picture"
+              ></button>
+              <button
+                id="quick-captions"
+                class="square"
+                data-icon="captions"
+                title="Edit captions"
+                aria-label="Edit captions"
+              ></button>
+              <button
+                class="square"
+                data-tool="motion"
+                data-icon="spline"
+                title="Motion curves"
+                aria-label="Open motion curves"
+              ></button>
+            </div>
+            <div class="volume">
+              <button
+                id="loop"
+                class="square"
+                data-icon="repeat"
+                aria-label="Loop cut"
+                aria-pressed="false"
+              ></button>
+              <button
+                id="mute"
+                class="square"
+                data-icon="volume-2"
+                aria-label="Mute"
+              ></button>
+              <button
+                id="expand"
+                class="square"
+                data-icon="maximize"
+                aria-label="Full screen"
+              ></button>
+            </div>
+          </div>
+        </section>
+      </main>
+      <aside id="inspector" hidden>
+        <nav id="tabs" aria-label="Inspect episode">
+          <button
+            data-tab="edit"
+            data-icon="sliders-horizontal"
+            aria-pressed="true"
+          >
+            Edit
+          </button>
+          <button data-tab="captions" data-icon="captions" aria-pressed="false">
+            Captions
+          </button>
+          <button
+            data-tab="review"
+            data-icon="git-compare-arrows"
+            aria-pressed="false"
+          >
+            Review <span id="proposal-count" hidden></span>
+          </button>
+        </nav>
+        <div class="inspector-body">
+          <div id="edit-panel">
+            <section>
+              <div class="rail-title">
+                <h2><span data-icon="type">Opening title</span></h2>
+                <div class="key-controls">
+                  <button
+                    class="square"
+                    id="previous-title-key"
+                    data-icon="chevron-left"
+                    title="Previous title key · ["
+                    aria-label="Previous title key"
+                  ></button>
+                  <button
+                    id="keyframe"
+                    class="square"
+                    data-icon="diamond-plus"
+                    title="Add a title key"
+                    aria-pressed="false"
+                    aria-label="Toggle title key"
+                  ></button>
+                  <button
+                    class="square"
+                    id="next-title-key"
+                    data-icon="chevron-right"
+                    title="Next title key · ]"
+                    aria-label="Next title key"
+                  ></button>
+                </div>
+              </div>
+              <textarea
+                rows="2"
+                id="title"
+                maxlength="120"
+                aria-label="Opening title"
+                placeholder="Add a title"
+              ></textarea>
+              <div class="fields">
+                <label
+                  >Duration
+                  <span class="control"
+                    ><input
+                      id="length"
+                      type="number"
+                      step="1"
+                      min="0"
+                      max="18000"
+                      aria-label="Title frames"
+                    /><span>fr</span></span
+                  ></label
+                >
+                <label
+                  >Position X
+                  <span class="control"
+                    ><input
+                      id="pos-x"
+                      type="number"
+                      min="0"
+                      max="100"
+                      step="0.1"
+                      aria-label="Title X"
+                    /><span>%</span></span
+                  ></label
+                >
+                <label
+                  >Position Y
+                  <span class="control"
+                    ><input
+                      id="pos-y"
+                      type="number"
+                      min="0"
+                      max="100"
+                      step="0.1"
+                      aria-label="Title Y"
+                    /><span>%</span></span
+                  ></label
+                >
+              </div>
+              <div class="type-row">
+                <select id="font" aria-label="Title and caption typeface">
+                  <option value="Studio">Space Grotesk</option>
+                  <option value="Mono">IBM Plex Mono</option>
+                </select>
+                <label title="Text color"
+                  >Aa<input type="color" id="ink" aria-label="Text color"
+                /></label>
+                <label title="Background color"
+                  ><span data-icon="square"></span
+                  ><input
+                    type="color"
+                    id="backing"
+                    aria-label="Background color"
+                /></label>
+              </div>
+              <label class="axis title-size"
+                >Scale<input
+                  id="title-scale"
+                  type="range"
+                  min="25"
+                  max="200"
+                  step="1"
+                  aria-label="Title scale" /><output id="scale-label"></output
+              ></label>
+              <label class="plate-row"
+                >Background<input
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  id="plate-opacity"
+                  aria-label="Text background opacity"
+              /></label>
+              <button class="path-link" data-tool="motion">
+                <svg
+                  id="ease-spark"
+                  height="34"
+                  width="56"
+                  viewBox="0 0 56 34"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 29 H52 M4 17 H52 M4 5 H52 M4 5 V29 M28 5 V29 M52 5 V29"
+                    stroke="currentColor"
+                    opacity=".15"
+                  />
+                  <path
+                    id="ease-line"
+                    d="M4 29 L52 5"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                  <circle
+                    id="ease-marker"
+                    cx="4"
+                    cy="29"
+                    r="2.6"
+                    fill="white"
+                  />
+                </svg>
+                <span class="motion-name"
+                  >Motion curves<span
+                    id="path-count"
+                    class="micro"
+                  ></span></span
+                ><span data-icon="chevron-right"></span>
+              </button>
+              <div class="row title-actions">
+                <button
+                  class="quiet"
+                  id="seek-title"
+                  data-icon="mouse-pointer-2"
+                >
+                  Show title
+                </button>
+                <button class="quiet" id="variant" data-icon="copy-plus">
+                  New variant
+                </button>
+              </div>
+            </section>
+            <section>
+              <div class="rail-title">
+                <h2><span data-icon="crop">Framing</span></h2>
+                <button class="quiet" id="choose-focus" data-icon="crosshair">
+                  Pick subject
+                </button>
+              </div>
+              <div class="segmented">
+                <button data-fit="cover" data-icon="scan" aria-pressed="true">
+                  Fill frame
+                </button>
+                <button
+                  data-fit="contain"
+                  data-icon="shrink"
+                  aria-pressed="false"
+                >
+                  Fit inside
+                </button>
+              </div>
+              <label class="crop-scope" id="crop-range" hidden
+                >Apply to
+                <select id="crop-scope" aria-label="Framing scope">
+                  <option value="shot">Current scene</option>
+                  <option value="all">Entire video</option>
+                </select>
+              </label>
+              <label class="axis"
+                >Horizontal<input
+                  id="focus-x"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1" /><output id="x-label"></output
+              ></label>
+              <label class="axis"
+                >Vertical<input
+                  id="focus-y"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1" /><output id="y-label"></output
+              ></label>
+            </section>
+            <section>
+              <div class="rail-title">
+                <h2><span data-icon="text-align-start">Post text</span></h2>
+                <button data-tool="copy" class="quiet">Review copy</button>
+              </div>
+              <textarea
+                rows="4"
+                maxlength="5000"
+                id="post"
+                aria-label="Post text"
+                placeholder="Write the copy for this version"
+              ></textarea>
+            </section>
+          </div>
+          <div id="captions-panel" hidden>
+            <section>
+              <label class="inline"
+                ><input type="checkbox" id="show-captions" /> Show captions on
+                this version</label
+              >
+              <label
+                >Text layout<select id="presentation">
+                  <option value="captions">Subtitles</option>
+                  <option value="words">Highlight spoken word</option>
+                  <option value="cards">Animated scenes</option>
+                </select></label
+              >
+              <p class="hint">
+                Edits to the transcript apply to all four destinations. Each
+                export includes an SRT.
+              </p>
+              <div class="row">
+                <button id="load-text" class="surface" data-icon="upload">
+                  SRT / VTT</button
+                ><button id="speech" class="surface" data-icon="audio-lines">
+                  Transcribe
+                </button>
+              </div>
+              <button id="add-voiceover" data-icon="mic" class="surface" hidden>
+                Add voiceover
+              </button>
+              <button
+                id="remix-shots"
+                data-icon="clapperboard"
+                class="surface"
+                hidden
+              >
+                Remix shots in a new draft
+              </button>
+              <button data-tool="speech" data-icon="scissors" class="surface">
+                Find openings &amp; pauses
+              </button>
+              <input id="subtitles" type="file" accept=".srt,.vtt" hidden />
+            </section>
+            <section>
+              <div class="rail-title">
+                <h2>Transcript</h2>
+                <button id="add-cue" class="quiet" data-icon="plus">
+                  Add cue
+                </button>
+              </div>
+              <div id="cue-list"></div>
+            </section>
+          </div>
+          <div id="review-panel" hidden>
+            <section
+              id="review-decision"
+              class="review-decision"
+              tabindex="-1"
+              aria-labelledby="review-version"
+            >
+              <h2 id="review-version"></h2>
+              <p class="hint" id="review-guidance"></p>
+            </section>
+            <details id="review-pace" hidden>
+              <summary>Reading pace</summary>
+              <div class="quality-list"></div>
+            </details>
+            <section id="proposal-section" hidden>
+              <h2>Pending proposals</h2>
+              <div id="proposal-list" class="stack"></div>
+            </section>
+            <section class="review-tools">
+              <div class="rail-title">
+                <h2>Notes &amp; protections</h2>
+                <button
+                  data-tool="notes"
+                  class="quiet"
+                  data-icon="message-square"
+                >
+                  Notes
+                </button>
+              </div>
+              <button
+                class="surface"
+                data-tool="intervals"
+                data-icon="lock-keyhole"
+              >
+                Protected ranges <span id="lock-count"></span>
+              </button>
+            </section>
+            <section class="saved-history">
+              <h2>Saved history</h2>
+              <label class="stack"
+                >Compare with<select id="history"></select
+              ></label>
+              <button id="restore" data-icon="history" class="surface">
+                Restore this revision
+              </button>
+              <p class="hint" id="review-tip">
+                Every edit is saved here. Restoring keeps the current revision
+                in history.
+              </p>
+            </section>
+            <section id="changes-section" tabindex="-1">
+              <h2>Changes by destination</h2>
+              <div
+                id="seen-gate"
+                tabindex="-1"
+                role="group"
+                aria-labelledby="seen-summary"
+                hidden
+              >
+                <p id="seen-summary"></p>
+                <ul id="seen-texts"></ul>
+                <button type="button" id="seen-show" class="surface">
+                  Show changes
+                </button>
+                <button
+                  type="button"
+                  id="seen-ack"
+                  class="primary"
+                  hidden
+                ></button>
+              </div>
+              <div id="differences"></div>
+            </section>
+          </div>
+        </div>
+        <div id="approval">
+          <button id="approve" class="surface" data-icon="circle-check">
+            Approve version
+          </button>
+        </div>
+      </aside>
+    </div>
+    <footer id="cut" hidden>
+      <div id="cutbar">
+        <div class="row timeline-meta">
+          <strong data-icon="list-video">Timeline</strong
+          ><span class="micro" id="source-info"></span>
+          <button
+            data-tool="intervals"
+            id="own-skips"
+            data-icon="scissors"
+            title="Manage cuts and locks"
+          >
+            <span id="skips-count">0</span>
+          </button>
+          <button id="own-cut" aria-pressed="false" data-icon="link-2">
+            <span id="scope-label">Shared cut</span>
+          </button>
+        </div>
+        <div
+          id="openings"
+          class="row"
+          role="group"
+          aria-label="Choose a start for all destinations"
+        >
+          <span>Opening</span>
+          <button data-opening="0" aria-pressed="true">A</button>
+          <button data-opening="1" aria-pressed="false">B</button>
+          <button data-opening="2" aria-pressed="false">C</button>
+        </div>
+        <div class="range row">
+          <label
+            >In
+            <input
+              id="in"
+              type="number"
+              step="1"
+              min="0"
+              aria-label="First included frame" /></label
+          ><label
+            >Out
+            <input
+              id="out"
+              type="number"
+              step="1"
+              min="1"
+              aria-label="First excluded frame" /></label
+          ><span>fr</span>
+          <div class="zoom-control">
+            <button
+              id="zoom-out"
+              class="square"
+              data-icon="minus"
+              aria-label="Zoom out"
+            ></button>
+            <button id="zoom" title="Fit timeline">1×</button>
+            <button
+              id="zoom-in"
+              class="square"
+              data-icon="plus"
+              aria-label="Zoom in"
+            ></button>
+          </div>
+        </div>
+      </div>
+      <div class="track-group">
+        <div id="track-names">
+          <span id="playhead-frame">F 0000</span
+          ><span data-icon="film">Video</span
+          ><span data-icon="audio-waveform">Audio</span
+          ><span data-icon="captions">Captions</span
+          ><span data-icon="type">Title</span>
+        </div>
+        <div id="strip"></div>
+      </div>
+      <div id="timeline-status">
+        <span id="mode-label" data-icon="hard-drive">Local</span
+        ><span id="current-cue"></span><span>Cut time</span
+        ><output id="cut-time"></output>
+      </div>
+    </footer>
+    <section id="workspace" aria-label="Workspace tools" hidden>
+      <div class="tool-picker">
+        <label for="tool-picker" data-icon="layout-grid">Tools</label>
+        <select id="tool-picker" aria-label="Switch tool"></select>
+      </div>
+      <nav id="workspace-nav" aria-label="Workspace tools"></nav>
+      <div id="workspace-scroll">
+        <div class="workspace-inner">
+          <header class="workspace-heading">
+            <h1 id="tool-title" tabindex="-1"></h1>
+            <div id="tool-group"></div>
+            <button id="return-studio" class="surface" data-icon="arrow-left">
+              Studio
+            </button>
+          </header>
+          <div id="workspace-panel"></div>
+        </div>
+      </div>
+    </section>
+    <dialog id="dialog" aria-labelledby="modal-heading">
+      <div class="modal-head">
+        <h2 id="modal-heading" tabindex="-1"></h2>
+        <button
+          class="square"
+          data-icon="x"
+          id="dismiss"
+          aria-label="Close dialog"
+        ></button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="/episodes/app.js"></script>
+  </body>
+</html>

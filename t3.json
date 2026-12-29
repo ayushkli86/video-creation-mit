@@ -1,0 +1,75 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "scripts": [
+    {
+      "name": "Start Video Creation",
+      "command": "npm run dev",
+      "icon": "play"
+    },
+    {
+      "name": "Render Fitness App",
+      "command": "npm run render -- fitness",
+      "icon": "build"
+    },
+    {
+      "name": "Render layer composition",
+      "command": "npm run render",
+      "icon": "build"
+    },
+    {
+      "name": "Install",
+      "command": "npm ci",
+      "icon": "configure"
+    },
+    {
+      "name": "Check installation",
+      "command": "npm run doctor",
+      "icon": "test"
+    },
+    {
+      "name": "Try a reversible MCP edit",
+      "command": "npm run demo:agent",
+      "icon": "play"
+    },
+    {
+      "name": "Compare demo renders",
+      "command": "npm run demo",
+      "icon": "play"
+    },
+    {
+      "name": "Run tests",
+      "command": "npm test",
+      "icon": "test"
+    },
+    {
+      "name": "Verify all editing and export workflows",
+      "command": "npm run test:full",
+      "icon": "test"
+    },
+    {
+      "name": "Check editor, MCP and MP4",
+      "command": "npm run test:layers && npm run test:studio",
+      "icon": "test"
+    },
+    {
+      "name": "Check audio and video sync",
+      "command": "npm run test:sync",
+      "icon": "test"
+    },
+    {
+      "name": "Check Home and Studio interactions",
+      "command": "npm run test:home && npm run test:workspace",
+      "icon": "test"
+    },
+    {
+      "name": "Check browser and MP4 parity",
+      "command": "npm run test:parity",
+      "icon": "test"
+    },
+    {
+      "name": "Rebuild example artwork",
+      "command": "npm ci && npm run art",
+      "icon": "build"
+    }
+  ]
+}

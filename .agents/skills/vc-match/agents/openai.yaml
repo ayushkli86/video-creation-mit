@@ -1,0 +1,4 @@
+interface:
+  display_name: "Match Cut"
+  short_description: "Align a shared silhouette across four shots"
+  default_prompt: "Use $vc-match to plan a short film from my brief and compare two openings before creating a draft."

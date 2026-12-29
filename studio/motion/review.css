@@ -1,0 +1,222 @@
+/* Keep the visual history out of the picture until a revision exists. */
+#notice button {
+  margin-left: 12px;
+  color: #90c4ff;
+  background: none;
+}
+dialog:has(#review) {
+  width: min(862px, 95vw);
+  padding: 20px;
+}
+dialog:has(#review) #close {
+  display: none;
+}
+#review {
+  color: var(--vc-label);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#review button {
+  width: auto;
+  min-height: 32px;
+  margin: 0;
+  padding-inline: 10px;
+}
+#review button:hover:not(:disabled) {
+  background: #323237;
+}
+.review-head,
+.review-actions,
+.review-timing,
+.review-jumps,
+.review-head label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.review-head {
+  margin-top: 16px;
+}
+#review-number {
+  width: 64px;
+  min-height: 30px;
+  padding: 4px 8px;
+  background: #232326;
+}
+.review-pictures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 20px;
+}
+#review figure {
+  position: relative;
+  border-radius: 6px;
+  background: #080809;
+  margin: 0;
+  overflow: hidden;
+}
+#review figcaption {
+  font-size: 11px;
+  color: #d5d5da;
+  padding: 7px 10px;
+  background: #222225;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+#review figure + figure figcaption {
+  color: #b6d5ff;
+  background: #17283f;
+}
+#review figure span {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+#review canvas {
+  cursor: default;
+}
+#review.loading :is(.review-pictures, .review-timing, .review-scrub) {
+  visibility: hidden;
+}
+.review-scrub {
+  position: relative;
+  padding-inline: 1px;
+}
+.review-ranges {
+  position: absolute;
+  height: 6px;
+  border-radius: 3px;
+  background: #323236;
+  left: 7px;
+  right: 7px;
+  top: calc(50% - 3px);
+  overflow: hidden;
+}
+.review-ranges i {
+  position: absolute;
+  background: var(--accent);
+  min-width: 1px;
+  top: 0;
+  bottom: 0;
+}
+#review-time {
+  display: block;
+  appearance: none;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 24px;
+  cursor: ew-resize;
+  position: relative;
+  accent-color: white;
+  border: 0;
+}
+#review-time::-webkit-slider-thumb {
+  appearance: none;
+  background: #fff;
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #000b;
+}
+#review-time::-moz-range-thumb {
+  background: white;
+  border: 0;
+}
+.review-timing {
+  margin: 6px 0 16px;
+}
+#review-frame {
+  font: 11px Mono;
+  color: #eef3ff;
+  min-width: 80px;
+}
+.review-interval-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--vc-fg);
+  font-size: 12px;
+}
+#review-interval {
+  width: auto;
+  min-width: 125px;
+  max-width: 170px;
+  height: 32px;
+  background: var(--vc-field);
+}
+.review-actions {
+  border-top: 1px solid #2a2a2e;
+  padding-top: 14px;
+  gap: 8px;
+}
+#review-caption {
+  color: var(--vc-label);
+  flex: 1;
+}
+#review-restore,
+#review-exit {
+  white-space: nowrap;
+}
+#review #review-restore:not(:disabled) {
+  background: var(--vc-action);
+  border-color: transparent;
+  color: #fff;
+}
+#review #review-restore:hover:not(:disabled) {
+  background: var(--vc-hover-blue);
+}
+@media (max-width: 760px) {
+  #review button,
+  .review-jumps button {
+    min-height: 40px;
+  }
+}
+@media (max-width: 605px) {
+  dialog:has(#review) {
+    padding: 14px;
+  }
+  .review-pictures {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 8px 0;
+  }
+  #review canvas {
+    max-height: 21dvh;
+    object-fit: contain;
+  }
+  .review-head,
+  .review-actions,
+  .review-timing {
+    flex-wrap: wrap;
+  }
+  #review-caption,
+  #review-summary {
+    flex-basis: 100%;
+  }
+  #review #review-exit {
+    margin-left: auto;
+  }
+  #review .review-jumps {
+    width: 100%;
+  }
+  #review .review-jumps button {
+    flex: 1;
+  }
+  .review-interval-label,
+  #review #review-interval {
+    margin-left: auto;
+    max-width: 100%;
+  }
+  .review-head .spacer,
+  .review-timing .spacer {
+    display: none;
+  }
+  .review-timing {
+    margin-bottom: 10px;
+  }
+}

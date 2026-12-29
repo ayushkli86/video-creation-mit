@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Reveal"
+  short_description: "Frame a physical product from control to payoff"
+  default_prompt: "Use $vc-product to plan a short film from my brief and compare two openings before creating a draft."

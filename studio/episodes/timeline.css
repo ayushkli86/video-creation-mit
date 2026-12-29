@@ -1,0 +1,398 @@
+.ep-timeline {
+  /* Keep the component usable without a workspace stylesheet. */
+  --ep-ink: var(--vc-black, #0b0b11);
+  --ep-graphite: var(--vc-panel, #14151e);
+  --ep-raised: var(--vc-raised, #21222f);
+  --ep-text: var(--vc-fg, #f3f4fc);
+  --ep-muted: var(--vc-dim, #9aa0b8);
+  --ep-peri: var(--vc-violet, #ae9bff);
+  --ep-cyan: var(--vc-link, #62e7f5);
+  --ep-playhead: var(--vc-blue, #e8c547);
+  --ep-wave: var(--vc-focus, #68e7bd);
+  box-sizing: border-box;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 140px;
+  min-height: 120px;
+  max-height: 160px;
+  overflow: hidden;
+  background: var(--ep-ink);
+  color: var(--ep-text);
+  font:
+    12px Geist,
+    "Space Grotesk",
+    sans-serif;
+  user-select: none;
+  touch-action: none;
+  outline: none;
+}
+.ep-timeline[data-zoom]:not([data-zoom="1"]) {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.ep-timeline *,
+.ep-timeline *::before,
+.ep-timeline *::after {
+  box-sizing: border-box;
+}
+.ep-timeline-ruler:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--ep-cyan);
+}
+.ep-timeline-track {
+  position: relative;
+  display: grid;
+  grid-template-rows: 24px minmax(30px, 44px) minmax(20px, 1fr) 22px 20px;
+  width: 100%;
+  height: 100%;
+  min-width: 100%;
+  background: linear-gradient(
+    180deg,
+    var(--ep-graphite) 0%,
+    var(--ep-ink) 100%
+  );
+}
+.ep-timeline-ruler,
+.ep-timeline-film,
+.ep-timeline-cues,
+.ep-timeline-title {
+  position: relative;
+  min-width: 0;
+}
+.ep-timeline-ruler {
+  border-bottom: 1px solid var(--ep-raised);
+  color: var(--ep-muted);
+  font:
+    10px Mono,
+    "IBM Plex Mono",
+    ui-monospace,
+    monospace;
+  background: var(--ep-ink);
+}
+.ep-timeline-ruler i {
+  position: absolute;
+  top: 0;
+  padding: 5px 0 0 5px;
+  font-style: normal;
+  white-space: nowrap;
+  color: #d5d8e6;
+}
+.ep-timeline-ruler i::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 8px;
+  background: #8eb6ff;
+}
+.ep-timeline-film {
+  background-color: #1a1730;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  box-shadow:
+    inset 0 0 0 1px var(--ep-peri),
+    inset 0 10px 18px #ae9bff14;
+}
+.ep-timeline-film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #ae9bff2e, #ae9bff10 42%, #0d0d0d66);
+}
+.ep-timeline-film-ready::after {
+  background: linear-gradient(180deg, #ae9bff24, transparent 46%, #0d0d0d55);
+}
+.ep-timeline-wave {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--ep-graphite), var(--ep-ink));
+}
+.ep-timeline-cues,
+.ep-timeline-title {
+  border-top: 1px solid #ffffff10;
+  background: var(--ep-graphite);
+}
+.ep-timeline-muted {
+  opacity: 0.42;
+}
+.ep-timeline-cue,
+.ep-timeline-title-bar {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-radius: 3px;
+  padding: 0 6px;
+  font:
+    11px/16px Geist,
+    Studio,
+    sans-serif;
+  letter-spacing: 0.01em;
+}
+.ep-timeline-cue {
+  color: var(--ep-text);
+  background: #629eff24;
+  border: 1px solid #629eff73;
+  line-height: 16px;
+  cursor: pointer;
+}
+.ep-timeline-cue:focus-visible,
+.ep-timeline-cue-active {
+  z-index: 4;
+  border-color: #9cc4ff;
+  background: #1a3d73;
+  color: #f4f8ff;
+}
+.ep-timeline-cue:focus-visible {
+  outline: 2px solid var(--ep-cyan);
+  outline-offset: -2px;
+}
+.ep-timeline-cue-readout {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: calc(100% + 2px);
+  z-index: 7;
+  max-height: 54px;
+  overflow: auto;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #10131c;
+  border: 1px solid #629eff73;
+  color: #f4f8ff;
+  font:
+    11px/1.35 Geist,
+    sans-serif;
+  white-space: normal;
+  pointer-events: none;
+}
+.ep-timeline-cue-readout[hidden] {
+  display: none;
+}
+.ep-timeline-title-bar {
+  color: #e6deff;
+  background: #ae9bff2b;
+  border: 1px solid #ae9bff80;
+  line-height: 14px;
+}
+.ep-timeline-title-bar > span {
+  position: absolute;
+  left: 7px;
+  max-width: calc(var(--key-gap, 100%) - 14px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ep-timeline-skips {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.ep-timeline-skip {
+  position: absolute;
+  top: 18px;
+  bottom: 0;
+  border-left: 1px dashed #ae9bffcc;
+  border-right: 1px dashed #ae9bffcc;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ae9bff14,
+    #ae9bff14 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+.ep-timeline-shade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: #05060bcc;
+  pointer-events: none;
+  z-index: 3;
+}
+.ep-timeline-shade-in {
+  left: 0;
+}
+.ep-timeline-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ep-playhead);
+  box-shadow:
+    0 0 0 1px #000a,
+    0 0 8px #e8c54788;
+  pointer-events: none;
+  z-index: 5;
+}
+.ep-timeline-playhead::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  background: var(--ep-playhead);
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
+}
+.ep-timeline-playhead::after {
+  content: attr(data-frame);
+  position: absolute;
+  top: 11px;
+  left: 5px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #0b0b11;
+  color: var(--ep-playhead);
+  font:
+    10px/14px Mono,
+    "IBM Plex Mono",
+    ui-monospace,
+    monospace;
+  white-space: nowrap;
+}
+.ep-timeline-handle {
+  position: absolute;
+  grid-row: 2 / 4;
+  top: 0;
+  bottom: 0;
+  z-index: 6;
+  width: 24px;
+  margin: 0 0 0 -12px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: ew-resize;
+  min-height: 0;
+}
+.ep-timeline-handle[data-edge-align="start"] {
+  margin-left: 0;
+}
+.ep-timeline-handle[data-edge-align="end"] {
+  margin-left: -24px;
+}
+.ep-timeline-handle::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 11px;
+  width: 2px;
+  background: var(--ep-text);
+  box-shadow: 0 0 10px #ae9bffaa;
+}
+.ep-timeline-handle[data-edge-align="start"]::after {
+  left: 0;
+}
+.ep-timeline-handle[data-edge-align="end"]::after {
+  left: 22px;
+}
+.ep-timeline-handle::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 7px;
+  width: 10px;
+  height: 22px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--ep-text), #ae9bff);
+  box-shadow:
+    inset 0 0 0 1px var(--ep-ink),
+    0 0 10px #ae9bff88;
+}
+.ep-timeline-handle[data-edge-align="start"]::before {
+  left: 0;
+}
+.ep-timeline-handle[data-edge-align="end"]::before {
+  left: 14px;
+}
+.ep-timeline-handle:focus-visible {
+  outline: none;
+}
+.ep-timeline-handle:focus-visible::before {
+  box-shadow:
+    inset 0 0 0 1px var(--ep-ink),
+    0 0 0 2px var(--ep-ink),
+    0 0 0 3px var(--ep-cyan);
+}
+.ep-timeline-film-ready {
+  display: flex;
+}
+.ep-timeline-film-ready i {
+  flex: 1;
+  min-width: 0;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.ep-timeline-locked {
+  position: absolute;
+  top: 18px;
+  bottom: 0;
+  background: #ffca7624;
+  border-left: 1px solid #fddd9c;
+  border-right: 1px solid #fddd9c;
+  box-shadow: inset 0 3px 0 #ffca76;
+}
+.ep-timeline-lock-label {
+  display: none;
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #3a2a10;
+  color: #ffe7b8;
+  font:
+    10px/14px Mono,
+    "IBM Plex Mono",
+    ui-monospace,
+    monospace;
+  white-space: nowrap;
+}
+.ep-timeline-lock-near .ep-timeline-lock-label,
+.ep-timeline-locked:hover .ep-timeline-lock-label {
+  display: block;
+}
+.ep-timeline-previews {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.ep-timeline-preview {
+  position: absolute;
+  top: 18px;
+  bottom: 0;
+}
+.ep-timeline-preview-lock {
+  background: #ffca7633;
+  border: 1px dashed #fddd9c;
+}
+.ep-timeline-preview-cut {
+  background: repeating-linear-gradient(
+    -45deg,
+    #ae9bff22,
+    #ae9bff22 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  border: 1px dashed #ae9bffcc;
+}
+.ep-timeline .ep-timeline-skip {
+  background: repeating-linear-gradient(
+    -45deg,
+    #121425b5,
+    #121425b5 5px,
+    #3c3556af 5px,
+    #3c3556af 8px
+  );
+}

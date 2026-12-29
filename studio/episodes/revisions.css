@@ -1,0 +1,436 @@
+/* Review and approval chrome. Picture colors stay in the renderer. */
+
+.viewer-toolbar #channel-title {
+  min-width: 0;
+  flex: 0 1 auto;
+  justify-content: flex-start;
+}
+.viewer-toolbar #channel-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#review-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: min(46vw, 220px);
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 1px solid var(--vc-border);
+  border-radius: var(--vc-radius);
+  background: var(--vc-field);
+  color: var(--vc-label);
+  font:
+    500 11px/1.2 Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#review-status[data-icon]::before {
+  width: 13px;
+  height: 13px;
+}
+#review-status[data-state="approved"] {
+  background: #112920;
+  border-color: #23513f;
+  color: var(--vc-approved);
+}
+#review-status[data-pending] {
+  border-color: var(--vc-blue);
+  color: var(--vc-fg);
+}
+#review-status[data-unseen],
+#approve[data-unseen],
+.channel[data-unseen] small {
+  color: #f4c56a;
+}
+#review-status[data-unseen],
+#approve[data-unseen] {
+  background: #2b2110;
+  border-color: #6a5124;
+}
+#seen-gate {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #6a5124;
+  border-radius: var(--vc-radius);
+  background: var(--vc-field);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#seen-gate[hidden] {
+  display: none;
+}
+#seen-gate p,
+#seen-gate ul {
+  margin: 0;
+}
+#seen-gate ul {
+  padding-left: 16px;
+  color: var(--vc-label);
+  max-height: 9em;
+  overflow: auto;
+}
+#seen-gate ul:empty {
+  display: none;
+}
+#seen-gate button {
+  min-height: 36px;
+  white-space: normal;
+}
+#approve {
+  height: auto;
+  min-height: 36px;
+  white-space: normal;
+  line-height: 1.35;
+}
+.change-return {
+  position: fixed;
+  right: 12px;
+  bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+  z-index: 9;
+  min-height: 44px;
+  padding-inline: 14px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 55%);
+}
+.change-return[hidden] {
+  display: none;
+}
+#review-status:focus-visible {
+  outline: 2px solid var(--vc-focus);
+  outline-offset: 1px;
+}
+
+#review-panel .review-decision {
+  background: var(--vc-work);
+}
+#review-panel #review-version {
+  color: var(--vc-fg);
+  font-size: 13px;
+  line-height: 1.4;
+}
+#review-panel #approval {
+  padding: 0 12px 12px;
+  background: var(--vc-work);
+  border-top: 0;
+  border-bottom: 1px solid var(--vc-rule);
+}
+#review-panel:has(#approval) .review-decision {
+  border-bottom: 0;
+}
+#review-panel #review-tip {
+  color: var(--vc-label);
+}
+#review-decision:focus-visible {
+  outline-offset: -2px;
+}
+
+#dialog:has(.variant-review) {
+  width: min(902px, calc(100vw - 16px));
+  max-height: min(95dvh, 100dvh - 12px);
+  background: var(--vc-panel);
+  border-color: var(--vc-border);
+}
+#dialog[open]:has(.variant-review) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#dialog:has(.variant-review) .modal-head {
+  flex: none;
+}
+#dialog:has(.variant-review) #modal-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 8px;
+  padding-block: 12px;
+  background: var(--vc-panel);
+}
+#dialog .variant-review {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 2px;
+  gap: 8px;
+}
+#dialog .variant-review > * {
+  min-width: 0;
+}
+#dialog:has(.variant-review) #modal-body > .error {
+  margin: 0;
+  flex: none;
+}
+
+.variant-scope {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--vc-rule);
+  background: var(--vc-panel);
+}
+.variant-scope-line {
+  margin: 0;
+  color: var(--vc-fg);
+  font:
+    550 13px/1.35 Geist,
+    system-ui,
+    sans-serif;
+}
+.variant-scope-reason,
+.variant-scope .hint,
+.variant-review > .hint {
+  margin: 0;
+  color: var(--vc-label);
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.variant-scope-ranges {
+  color: var(--vc-link);
+  font:
+    500 12px/1.4 Mono,
+    monospace;
+  overflow-wrap: anywhere;
+}
+#dialog:has(.variant-review) .compare-header {
+  justify-content: flex-end;
+}
+#dialog:has(.variant-review) .compare-stamp.saved span:not(.micro) {
+  color: var(--vc-label);
+}
+#dialog:has(.variant-review) .compare-stamp.proposed span:not(.micro) {
+  color: var(--vc-fg);
+}
+#dialog:has(.variant-review) .compare-stamp.proposed b {
+  background: var(--vc-wash);
+  color: var(--vc-link);
+}
+#dialog:has(.variant-review) .actions {
+  position: static;
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: stretch;
+  gap: 8px;
+  padding: 10px 0 2px;
+  margin: 0;
+  border-top: 1px solid var(--vc-rule);
+  background: var(--vc-panel);
+}
+#dialog:has(.variant-review) .actions button {
+  flex: 1 1 8.5rem;
+  min-height: 36px;
+}
+#dialog:has(.variant-review) .actions .primary {
+  background: var(--vc-action);
+  color: #fff;
+}
+
+@media (max-width: 760px) {
+  #monitor {
+    scroll-margin-top: var(--bar);
+  }
+  #seen-gate button {
+    min-height: 44px;
+  }
+  #review-status {
+    max-width: min(42vw, 168px);
+    min-height: 32px;
+    padding-inline: 7px;
+    font-size: 11px;
+  }
+  #dialog:has(.variant-review) {
+    width: calc(100vw - 8px);
+    max-height: calc(100dvh - 8px);
+  }
+  #dialog:has(.variant-review) #modal-body {
+    padding: 10px 10px 12px;
+  }
+  #dialog:has(.variant-review) .compare-frames {
+    --height: clamp(132px, 26dvh, 220px);
+  }
+  #dialog:has(.variant-review) .actions button {
+    min-height: 44px;
+    flex-basis: calc(50% - 4px);
+  }
+  #dialog:has(.variant-review) .actions .primary {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 390px) {
+  #review-status {
+    max-width: min(40vw, 148px);
+  }
+  .variant-scope-line,
+  .variant-scope-reason {
+    font-size: 12.5px;
+  }
+  #dialog:has(.variant-review) .compare-mode {
+    width: 100%;
+  }
+  #dialog:has(.variant-review) .compare-mode button {
+    flex: 1;
+    min-height: 36px;
+  }
+}
+@media (max-width: 320px) {
+  #review-status {
+    max-width: 34vw;
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  #review-status[data-icon]::before {
+    display: none;
+  }
+  #dialog:has(.variant-review) #modal-heading {
+    font-size: 14px;
+  }
+  #dialog:has(.variant-review) .compare-frames {
+    --height: clamp(118px, 22dvh, 168px);
+  }
+  #dialog:has(.variant-review) .compare-stamp {
+    min-height: 28px;
+    padding-block: 4px;
+  }
+  .variant-scope-ranges {
+    font-size: 11px;
+  }
+}
+@media (min-width: 1470px) {
+  #review-status {
+    max-width: 240px;
+    min-height: 30px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  #dialog .variant-scope:not(.is-stale) .variant-scope-line {
+    display: none;
+  }
+  #dialog .variant-review {
+    gap: 6px;
+  }
+  #dialog .variant-scope {
+    gap: 4px;
+    padding-block: 0 6px;
+  }
+  #dialog .compare-only,
+  #dialog .compare-play {
+    min-height: 40px;
+  }
+  #dialog .compare-play {
+    width: 40px;
+  }
+}
+@media (max-height: 700px) {
+  #dialog .variant-scope-reason,
+  #dialog .variant-scope .hint {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  #dialog .compare-transport .checkpoints {
+    margin-top: 0;
+  }
+  #dialog:has(.variant-review) #modal-body {
+    gap: 4px;
+    padding-block: 6px;
+  }
+  #dialog:has(.variant-review) .actions {
+    gap: 5px;
+    padding-top: 6px;
+  }
+  #dialog .compare-player {
+    gap: 4px;
+  }
+}
+
+#review-pace {
+  padding: 0 12px;
+  background: var(--vc-panel);
+  border-bottom: 1px solid var(--vc-rule);
+}
+#review-pace > summary,
+.quality-playback > summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vc-label);
+  padding: 10px 0;
+}
+.quality-playback > summary {
+  padding: 5px 0;
+  color: var(--vc-link);
+}
+.quality-list {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  font-size: 12px;
+  gap: 6px;
+  padding: 4px 0 10px;
+}
+.quality-list p.hint {
+  margin: 0;
+  line-height: 1.45;
+}
+.quality-result {
+  font:
+    500 12px/1.5 Geist,
+    system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.quality-jump {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: start;
+  gap: 6px;
+  height: auto;
+  padding: 7px;
+  font-size: 12px;
+  color: var(--vc-fg);
+  white-space: normal;
+  text-align: left;
+  line-height: 1.4;
+  --size: 14px;
+}
+.quality-jump time {
+  color: var(--vc-link);
+  font-variant-numeric: tabular-nums;
+}
+.export-files:has(.quality-playback[open]) {
+  align-items: flex-start;
+}
+.export-files > div:has(.quality-playback) {
+  min-width: 0;
+  flex: 1;
+}
+.quality-playback video {
+  display: block;
+  width: 100%;
+  height: clamp(170px, 42dvh, 390px);
+  margin: 6px 0;
+  object-fit: contain;
+  background: var(--vc-black);
+  border-radius: 4px;
+}
+@media (max-width: 560px) {
+  .export-files:has(.quality-playback[open]) img {
+    display: none;
+  }
+  .quality-playback > summary {
+    padding: 10px 0;
+  }
+}

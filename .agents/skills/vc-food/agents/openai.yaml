@@ -1,0 +1,4 @@
+interface:
+  display_name: "Food and Drink"
+  short_description: "Direct a food spot with a physical sound cue"
+  default_prompt: "Use $vc-food to plan a short film from my brief and compare two openings before creating a draft."

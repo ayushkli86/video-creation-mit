@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <title>Video Creation · Motion editor</title>
+    <link rel="icon" href="/episodes/mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/workspace/theme.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/motion/animation.css" />
+    <link rel="stylesheet" href="/motion/review.css" />
+    <link rel="stylesheet" href="/motion/conflicts.css" />
+  </head>
+  <body>
+    <nav id="rail" aria-label="Tools">
+      <a
+        class="brand"
+        href="/home"
+        aria-label="Video Creation home"
+        title="Home · projects and templates"
+      >
+        <img src="/episodes/mark.svg" width="22" height="22" alt="" />
+      </a>
+      <a
+        id="home-link"
+        href="/home"
+        data-icon="house"
+        title="Home · create for social"
+        aria-label="Home, create for social"
+      ></a>
+      <button
+        id="find-layer"
+        data-icon="search"
+        title="Find layer"
+        aria-label="Find layer"
+      ></button>
+      <button
+        id="select-tool"
+        data-icon="mouse-pointer-2"
+        title="Select"
+        aria-pressed="true"
+      ></button>
+      <button
+        id="pan-tool"
+        data-icon="hand"
+        title="Pan"
+        aria-pressed="false"
+      ></button>
+      <button
+        id="import"
+        data-icon="image-plus"
+        title="Import video"
+        aria-label="Import video"
+        data-add="video"
+      ></button
+      ><button
+        data-icon="audio-lines"
+        title="Add helix"
+        aria-label="Add helix"
+        data-add="wave"
+      ></button
+      ><button
+        id="palette"
+        data-icon="palette"
+        title="Composition background"
+        aria-label="Composition background"
+      ></button
+      ><input id="file" type="file" hidden accept=".mp4,.mov" />
+      <div class="spacer"></div>
+      <button
+        id="history"
+        data-icon="history"
+        title="Compare revisions · R"
+        aria-label="Compare revisions"
+        aria-haspopup="dialog"
+        hidden
+      ></button>
+      <div class="undo-pair">
+        <button
+          id="undo"
+          data-icon="undo-2"
+          title="Undo · ⌘Z"
+          aria-label="Undo"
+        ></button
+        ><button
+          id="redo"
+          data-icon="redo-2"
+          title="Redo · ⇧⌘Z"
+          aria-label="Redo"
+        ></button>
+      </div>
+      <button
+        id="project-menu"
+        data-icon="ellipsis"
+        title="Project menu"
+        aria-label="Project menu"
+        aria-haspopup="dialog"
+      ></button>
+    </nav>
+    <main>
+      <aside id="stack">
+        <div class="stack-head">
+          <input id="name" aria-label="Composition name" maxlength="80" />
+          <small id="status" role="status">Saved</small>
+          <button id="add" data-icon="plus" title="Add a layer"></button>
+        </div>
+        <div class="panel-tabs" role="tablist" aria-label="Project">
+          <button
+            role="tab"
+            id="file-tab"
+            aria-controls="file-panel"
+            aria-selected="true"
+          >
+            File</button
+          ><button
+            role="tab"
+            id="assets-tab"
+            aria-controls="assets"
+            aria-selected="false"
+          >
+            Assets
+          </button>
+        </div>
+        <div id="file-panel" role="tabpanel" aria-labelledby="file-tab">
+          <button
+            id="switch-scene"
+            title="Switch composition"
+            aria-haspopup="dialog"
+          >
+            <i data-icon="chevron-left"></i><i data-icon="frame"></i>Canvas
+            <span>/</span><b>Comp 1</b>
+          </button>
+          <div id="filter" hidden>
+            <input
+              type="search"
+              aria-label="Filter layers"
+              placeholder="Find a layer…"
+            /><button
+              id="clear-filter"
+              data-icon="x"
+              title="Close search"
+              aria-label="Close search"
+            ></button>
+          </div>
+          <div id="layers"></div>
+        </div>
+        <div id="assets" role="tabpanel" aria-labelledby="assets-tab" hidden>
+          <p class="empty">Imported videos appear here.</p>
+        </div>
+      </aside>
+      <section id="stage">
+        <section id="viewer">
+          <div class="screen">
+            <div id="picture">
+              <canvas
+                width="1280"
+                height="720"
+                aria-label="Composition preview. Drag to move the selected layer."
+              ></canvas>
+              <div id="guides" hidden></div>
+              <div id="selection" hidden>
+                <svg viewBox="0 0 1280 720" aria-hidden="true">
+                  <polygon vector-effect="non-scaling-stroke" />
+                </svg>
+                <button
+                  class="resize"
+                  data-corner="0"
+                  aria-label="Scale from corner 1"
+                  title="Drag to scale"
+                  tabindex="-1"
+                ></button
+                ><button
+                  class="resize"
+                  data-corner="1"
+                  aria-label="Scale from corner 2"
+                  title="Drag to scale"
+                  tabindex="-1"
+                ></button
+                ><button
+                  class="resize"
+                  data-corner="2"
+                  aria-label="Scale from corner 3"
+                  title="Drag to scale"
+                  tabindex="-1"
+                ></button
+                ><button
+                  class="resize"
+                  data-corner="3"
+                  aria-label="Scale from corner 4"
+                  title="Drag to scale"
+                  tabindex="-1"
+                ></button>
+                <button
+                  id="turn"
+                  data-icon="mouse-pointer-2"
+                  title="Drag to rotate · Shift to snap"
+                  aria-label="Drag to rotate"
+                  tabindex="-1"
+                ></button>
+              </div>
+            </div>
+          </div>
+          <div
+            id="tools"
+            class="transport"
+            role="toolbar"
+            aria-label="Canvas tools"
+          >
+            <button
+              id="select-tool-bar"
+              data-icon="rotate-3d"
+              title="Transform · V"
+              aria-label="Transform"
+              aria-pressed="true"
+            ></button>
+            <button
+              id="view-options"
+              data-icon="chevron-down"
+              title="Canvas options"
+              aria-label="Canvas options"
+              class="drop"
+              aria-haspopup="true"
+              aria-expanded="false"
+            ></button>
+            <button
+              id="pan-tool-bar"
+              data-icon="hand"
+              title="Pan · H"
+              aria-label="Pan"
+              aria-pressed="false"
+            ></button>
+            <button
+              data-icon="square"
+              title="Add rectangle"
+              aria-label="Add rectangle"
+              data-add="rectangle"
+            ></button>
+            <button
+              id="shape-options"
+              data-icon="chevron-down"
+              title="Shapes"
+              aria-label="Shapes"
+              class="drop"
+              aria-haspopup="dialog"
+            ></button>
+            <button
+              data-icon="type"
+              title="Add text"
+              aria-label="Add text"
+              data-add="text"
+            ></button
+            ><button
+              id="toggle-graph"
+              data-icon="pen-tool"
+              title="Edit animation curves"
+              aria-label="Edit animation curves"
+            ></button>
+            <button
+              data-icon="circle"
+              title="Add circle"
+              aria-label="Add circle"
+              data-add="disc"
+            ></button
+            ><button
+              data-icon="grid-3x3"
+              title="Add grid"
+              aria-label="Add grid"
+              data-add="grid"
+            ></button>
+            <button
+              id="guide-toggle"
+              data-icon="scan-line"
+              title="Toggle composition guides"
+              aria-label="Toggle composition guides"
+              aria-pressed="false"
+            ></button>
+            <button
+              id="effects"
+              data-icon="chevron-down"
+              title="Effects"
+              aria-label="Effects"
+              class="drop"
+              aria-haspopup="dialog"
+            ></button>
+            <button
+              id="insert"
+              data-icon="shapes"
+              title="Add a layer"
+              aria-label="Add a layer"
+            ></button>
+            <div class="view-actions">
+              <button
+                id="fullscreen"
+                data-icon="panels-top-left"
+                title="Fullscreen"
+                aria-label="Fullscreen"
+              ></button
+              ><button
+                id="play"
+                data-icon="play"
+                title="Play / pause · Space"
+                aria-label="Play / pause"
+              ></button>
+            </div>
+          </div>
+          <div id="view-menu" popover>
+            <button
+              id="fit"
+              data-icon="maximize-2"
+              title="Fit composition · 0"
+              aria-label="Fit composition"
+            ></button
+            ><button id="closer" data-icon="zoom-in">Zoom in</button
+            ><button id="further" data-icon="zoom-out">Zoom out</button
+            ><button id="handles" data-icon="frame" aria-pressed="true">
+              Selection handles
+            </button>
+          </div>
+        </section>
+        <footer id="timeline">
+          <div class="bar">
+            <button
+              id="toggle-play"
+              data-icon="circle-play"
+              title="Play / pause · Space"
+              aria-label="Play / pause"
+            ></button>
+            <div class="editing-controls">
+              <button
+                id="first"
+                data-icon="skip-back"
+                title="First frame"
+              ></button>
+              <button
+                id="prev"
+                data-icon="chevron-left"
+                title="Previous frame"
+              ></button>
+              <button
+                id="next"
+                data-icon="chevron-right"
+                title="Next frame"
+              ></button>
+              <button
+                id="last"
+                data-icon="skip-forward"
+                title="Last frame"
+              ></button>
+              <time id="tc"></time>
+              <span id="frames"></span>
+              <div class="key-jump">
+                <button
+                  id="previous-key"
+                  data-icon="chevron-left"
+                  title="Previous keyframe · ["
+                ></button>
+                <output id="key-total" data-icon="diamond"></output>
+                <button
+                  id="next-key"
+                  data-icon="chevron-right"
+                  title="Next keyframe · ]"
+                ></button>
+              </div>
+              <button
+                id="split"
+                data-icon="scissors"
+                title="Split selected layer"
+              >
+                Split
+              </button>
+              <button
+                id="key"
+                data-icon="diamond-plus"
+                title="Set a keyframe on all properties"
+              >
+                Keyframe
+              </button>
+              <button
+                id="remove"
+                data-icon="trash-2"
+                title="Delete layer"
+              ></button>
+              <button
+                id="duration"
+                aria-label="Composition duration and background"
+              ></button>
+            </div>
+            <div class="spacer"></div>
+            <div class="modes">
+              <button
+                id="switch-tracks"
+                data-icon="list-tree"
+                title="Show layers · L"
+                aria-label="Show layers"
+                aria-pressed="false"
+              ></button
+              ><button
+                id="curve-mode"
+                data-icon="spline"
+                title="Animation curves · G"
+                aria-label="Animation curves"
+                aria-pressed="false"
+              ></button>
+            </div>
+            <label class="zoom-label" for="zoom">
+              <span class="sr-only">Timeline zoom</span>
+              <input
+                id="zoom"
+                type="range"
+                min="1"
+                max="8"
+                step="0.1"
+                value="1"
+              />
+            </label>
+          </div>
+          <div id="tracks" aria-label="Timeline" tabindex="0"></div>
+          <button
+            id="help"
+            data-icon="circle-help"
+            title="Help and shortcuts · ?"
+            aria-label="Help and shortcuts"
+          ></button>
+        </footer>
+      </section>
+      <aside class="right">
+        <div class="inspect-head">
+          <a
+            id="home-create"
+            href="/home"
+            data-icon="house"
+            title="Home · create for social"
+            >Home</a
+          >
+          <output
+            id="revision"
+            class="rev"
+            aria-label="Saved revision"
+          ></output>
+          <div class="spacer"></div>
+          <button
+            id="share"
+            data-icon="share"
+            title="Share"
+            aria-label="Share"
+          ></button>
+          <button id="export" aria-label="Export MP4">Export</button>
+        </div>
+        <div class="panel-tabs" role="tablist" aria-label="Inspector">
+          <button
+            role="tab"
+            id="design-tab"
+            aria-controls="design-pane"
+            aria-selected="true"
+          >
+            Design</button
+          ><button
+            role="tab"
+            id="animate-tab"
+            aria-controls="animate-pane"
+            aria-selected="false"
+          >
+            Animate
+          </button>
+        </div>
+        <div id="design-pane" role="tabpanel" aria-labelledby="design-tab">
+          <div id="inspector"></div>
+        </div>
+        <div
+          id="animate-pane"
+          role="tabpanel"
+          aria-labelledby="animate-tab"
+          hidden
+        >
+          <div id="animation"></div>
+          <div id="curve-panel">
+            <section id="graph" aria-label="Layer animation">
+              <div class="graph-head">
+                <label for="property" data-icon="spline">Curve</label>
+                <select id="property" aria-label="Animated property"></select>
+              </div>
+              <p class="graph-help">
+                Drag or use arrows to inspect this property across the
+                composition.
+              </p>
+              <div
+                id="plot"
+                role="slider"
+                aria-label="Scrub the layer animation"
+                aria-valuemin="0"
+                tabindex="0"
+              >
+                <svg
+                  id="trace"
+                  preserveAspectRatio="none"
+                  viewBox="0 0 240 94"
+                  aria-hidden="true"
+                ></svg>
+                <span id="cursor"></span>
+              </div>
+              <div class="graph-caption">
+                <span id="ease-name"></span
+                ><output id="property-value"></output>
+              </div>
+              <button id="edit-bezier" data-icon="chart-spline">
+                Edit easing
+              </button>
+            </section>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <div id="side-switch">
+      <a
+        id="home-phone"
+        href="/home"
+        data-icon="house"
+        title="Home · create for social"
+        >Home</a
+      >
+      <button data-icon="layers" aria-controls="stack" aria-pressed="true">
+        Layers
+      </button>
+      <button
+        data-icon="sliders-horizontal"
+        aria-controls="inspector"
+        aria-pressed="false"
+      >
+        Inspector
+      </button>
+    </div>
+    <template id="revision-template">
+      <div id="review">
+        <div class="review-head">
+          <label
+            >Revision
+            <input
+              id="review-number"
+              type="number"
+              min="0"
+              step="1"
+              aria-label="Earlier revision"
+          /></label>
+          <button
+            id="review-older"
+            data-icon="chevron-left"
+            title="Older revision"
+          ></button>
+          <button
+            id="review-newer"
+            data-icon="chevron-right"
+            title="Newer revision"
+          ></button>
+          <span class="spacer"></span
+          ><span id="review-summary" role="status"></span>
+        </div>
+        <div class="review-pictures">
+          <figure>
+            <figcaption></figcaption>
+            <canvas
+              width="1280"
+              height="720"
+              aria-label="Earlier revision"
+            ></canvas
+            ><span hidden></span>
+          </figure>
+          <figure>
+            <figcaption></figcaption>
+            <canvas
+              width="1280"
+              height="720"
+              aria-label="Current revision"
+            ></canvas
+            ><span hidden></span>
+          </figure>
+        </div>
+        <div class="review-scrub">
+          <div class="review-ranges" aria-hidden="true"></div>
+          <input
+            type="range"
+            min="0"
+            id="review-time"
+            aria-label="Scrub both revisions"
+          />
+        </div>
+        <div class="review-timing">
+          <output id="review-frame" for="review-time"></output>
+          <label class="review-interval-label"
+            >Interval
+            <select id="review-interval" aria-label="Changed interval"></select>
+          </label>
+          <span class="spacer"></span>
+          <div class="review-jumps">
+            <button type="button">Start</button
+            ><button type="button">Middle</button
+            ><button type="button">End</button>
+          </div>
+        </div>
+        <div class="review-actions">
+          <span id="review-caption"></span>
+          <button id="review-exit">Close</button>
+          <button id="review-restore" disabled></button>
+        </div>
+      </div>
+    </template>
+    <template id="bezier-template">
+      <div class="curve-workspace">
+        <section>
+          <div class="ab-select">
+            <button id="saved-curve" aria-pressed="false">Original</button
+            ><button id="draft-curve" aria-pressed="true">Edited</button>
+          </div>
+          <canvas
+            width="1280"
+            height="720"
+            aria-label="Preview one animation interval"
+          ></canvas>
+          <div class="frame-controls">
+            <input
+              type="range"
+              id="curve-time"
+              aria-label="Scrub the comparison"
+            /><output id="curve-frame"></output>
+          </div>
+        </section>
+        <section class="handles-panel">
+          <div class="ease-legend">
+            <span>Original</span><span>Edited</span>
+          </div>
+          <p class="curve-help">
+            Drag a handle or use arrow keys. Shift moves by 0.10.
+          </p>
+          <div id="bezier-box">
+            <svg
+              viewBox="0 0 200 120"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path class="old-ease" />
+              <path class="connectors" />
+              <path class="new-ease" />
+            </svg>
+            <button
+              type="button"
+              class="tangent"
+              aria-label="Outgoing tangent"
+              title="Drag or press arrow keys"
+            ></button>
+            <button
+              type="button"
+              class="tangent"
+              aria-label="Incoming tangent"
+              title="Drag or press arrow keys"
+            ></button>
+          </div>
+          <div class="coordinates">
+            <label
+              >X1
+              <input
+                type="number"
+                step=".01"
+                min="0"
+                max="1"
+                aria-label="Outgoing time X1" /></label
+            ><label
+              >Y1
+              <input
+                type="number"
+                step=".01"
+                min="0"
+                max="1"
+                aria-label="Outgoing value Y1" /></label
+            ><label
+              >X2
+              <input
+                type="number"
+                step=".01"
+                min="0"
+                max="1"
+                aria-label="Incoming time X2" /></label
+            ><label
+              >Y2
+              <input
+                type="number"
+                step=".01"
+                min="0"
+                max="1"
+                aria-label="Incoming value Y2"
+            /></label>
+          </div>
+        </section>
+      </div>
+      <div class="curve-buttons">
+        <button id="base-ease">Use layer easing</button
+        ><button id="cancel-curve">Cancel</button
+        ><button id="apply-curve">Apply curve</button>
+      </div>
+    </template>
+    <template id="held-template">
+      <div id="held-review">
+        <p id="held-summary" role="status"></p>
+        <div class="held-preview">
+          <div class="held-pictures">
+            <figure>
+              <figcaption></figcaption>
+              <canvas
+                width="1280"
+                height="720"
+                aria-label="Latest saved revision"
+              ></canvas>
+            </figure>
+            <figure>
+              <figcaption></figcaption>
+              <canvas
+                width="1280"
+                height="720"
+                aria-label="Latest revision with your edit"
+              ></canvas>
+            </figure>
+          </div>
+          <div class="held-scrub">
+            <input
+              type="range"
+              id="held-time"
+              min="0"
+              aria-label="Scrub both previews"
+            />
+            <output id="held-frame" for="held-time"></output>
+            <div
+              class="held-jumps"
+              role="group"
+              aria-label="Frames your edit changes"
+            >
+              <button type="button">Start</button
+              ><button type="button">Middle</button
+              ><button type="button">End</button>
+            </div>
+          </div>
+        </div>
+        <ul id="held-changes" aria-label="Your changes"></ul>
+        <p id="held-message" role="alert"></p>
+        <div class="held-actions">
+          <button type="button" id="held-discard">Discard my edit</button>
+          <span class="spacer"></span>
+          <button type="button" id="held-later">Keep for later</button>
+          <button type="button" id="held-apply" disabled>Apply my edit</button>
+        </div>
+      </div>
+    </template>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+
+    <section id="held" aria-label="Unsaved edit" hidden>
+      <p id="held-text" role="alert"></p>
+      <button type="button" id="held-open" aria-haspopup="dialog">
+        Review my edit
+      </button>
+      <button type="button" id="held-drop">Discard</button>
+    </section>
+
+    <div role="status" id="notice" hidden></div>
+    <script type="module" src="/editor.js"></script>
+  </body>
+</html>

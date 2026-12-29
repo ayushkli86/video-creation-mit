@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review a Cut"
+  short_description: "Inspect timing, continuity and the final MP4"
+  default_prompt: "Use $vc-review to compare my two openings, check readability and review picture and sound at the affected frames."

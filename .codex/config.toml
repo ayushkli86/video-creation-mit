@@ -1,0 +1,3 @@
+[mcp_servers.video-creation]
+command = "node"
+args = ["src/mcp.js"]

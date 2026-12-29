@@ -1,0 +1,243 @@
+/* A held edit stays visible until the person applies or discards it. */
+#held {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: min(640px, calc(100vw - 20px));
+  padding: 8px 8px 8px 14px;
+  background: var(--vc-panel);
+  border: 1px solid var(--vc-protected);
+  border-radius: 9px;
+  box-shadow: var(--vc-shadow);
+  font-size: 12px;
+}
+#held p {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.45;
+}
+#held button,
+#held-review button {
+  width: auto;
+  min-height: 32px;
+  margin: 0;
+  padding-inline: 11px;
+  border: 1px solid var(--vc-border);
+  background: var(--vc-raised);
+  white-space: nowrap;
+}
+#held button:hover,
+#held-review button:hover:not(:disabled) {
+  background: var(--vc-hover);
+}
+#held #held-open,
+#held-review #held-apply {
+  background: var(--vc-action);
+  border-color: var(--vc-action);
+  color: #fff;
+  font-weight: 600;
+}
+#held #held-open:hover,
+#held-review #held-apply:hover:not(:disabled) {
+  background: var(--vc-hover-blue);
+}
+dialog:has(#held-review) {
+  width: min(760px, 95vw);
+  max-height: 92dvh;
+  padding: 20px;
+}
+#held-review {
+  color: var(--vc-label);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#held-review p {
+  margin: 0;
+}
+.held-pictures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.held-pictures figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--vc-black);
+}
+.held-pictures figcaption {
+  padding: 7px 10px;
+  font-size: 11px;
+  background: var(--vc-raised);
+}
+.held-pictures figure + figure figcaption {
+  color: var(--vc-link);
+  background: var(--vc-wash);
+}
+#held-review canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: default;
+}
+.held-scrub {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+#held-time {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--vc-blue);
+}
+#held-frame {
+  font:
+    11px Mono,
+    monospace;
+  min-width: 68px;
+}
+.held-jumps {
+  display: flex;
+  gap: 4px;
+}
+#held-changes {
+  list-style: none;
+  margin: 14px 0;
+  padding: 0;
+  border-top: 1px solid var(--vc-rule);
+}
+#held-changes li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--vc-rule);
+}
+.held-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--vc-fg);
+}
+.held-title strong {
+  font-weight: 560;
+  overflow-wrap: anywhere;
+}
+.held-title span {
+  flex-shrink: 0;
+  color: var(--vc-approved);
+}
+li[data-status="overlap"] .held-title span {
+  color: var(--vc-protected);
+}
+li[data-status="blocked"] .held-title span {
+  color: var(--vc-danger);
+}
+li[data-status="done"] .held-title span {
+  color: var(--vc-dim);
+}
+#held-changes dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 7px 0 0;
+}
+#held-changes dt {
+  color: var(--vc-dim);
+  font-size: 11px;
+}
+#held-changes dd {
+  margin: 2px 0 0;
+  color: var(--vc-fg);
+  overflow-wrap: anywhere;
+}
+#held-changes li p {
+  margin-top: 6px;
+  color: var(--vc-dim);
+  font-size: 12px;
+}
+#held-changes fieldset {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+}
+#held-changes label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--vc-border);
+  border-radius: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#held-changes input[type="radio"] {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+}
+#held-changes label:has(:checked) {
+  border-color: var(--vc-blue);
+  background: var(--vc-wash);
+  color: #fff;
+}
+#held-message:not(:empty) {
+  margin-bottom: 12px;
+  color: var(--vc-protected);
+}
+.held-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.held-actions .spacer {
+  flex: 1;
+}
+@media (max-width: 760px) {
+  #held {
+    top: auto;
+    bottom: 64px;
+    width: calc(100vw - 20px);
+    flex-wrap: wrap;
+  }
+  #held p {
+    flex-basis: 100%;
+  }
+  #held button,
+  #held-review button,
+  #held-changes label {
+    min-height: 40px;
+  }
+}
+@media (max-width: 605px) {
+  dialog:has(#held-review) {
+    padding: 14px;
+  }
+  .held-pictures,
+  #held-changes dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #held-review canvas {
+    max-height: 20dvh;
+    object-fit: contain;
+  }
+  .held-scrub {
+    flex-wrap: wrap;
+  }
+  .held-actions .spacer {
+    display: none;
+  }
+  .held-actions button {
+    flex: 1;
+  }
+}

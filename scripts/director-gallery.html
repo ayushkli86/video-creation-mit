@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Director · Vídeos de muestra</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #0b0b0d;
+        color: #f6f6f8;
+        font:
+          14px/1.48 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      header,
+      main {
+        max-width: 1180px;
+        margin: auto;
+        padding: 0 24px;
+      }
+      header {
+        height: 65px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        color: #bbbcc2;
+      }
+      header strong {
+        font-weight: 620;
+        letter-spacing: -0.3px;
+        color: #fafafc;
+      }
+      header svg {
+        color: #8cbaff;
+      }
+      header small {
+        margin-left: auto;
+        font-variant-numeric: tabular-nums;
+      }
+      button,
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        background: transparent;
+        color: inherit;
+        text-decoration: none;
+        padding: 7px 12px;
+        min-height: 34px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        font: inherit;
+        font-weight: 510;
+      }
+      button:hover,
+      a:hover {
+        background: #242429;
+      }
+      :focus-visible {
+        outline: 2px solid #6fafff;
+        outline-offset: 3px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 292px;
+        gap: 28px;
+        padding-bottom: 38px;
+        align-items: start;
+      }
+      article {
+        min-width: 0;
+      }
+      .bar,
+      .links,
+      .actions,
+      .copy {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      .bar {
+        margin-bottom: 13px;
+        flex-wrap: wrap;
+      }
+      .bar h1 {
+        font-size: clamp(21px, 3vw, 26px);
+        font-weight: 560;
+        letter-spacing: -0.8px;
+        line-height: 1.2;
+        margin: 0 auto 0 0;
+      }
+      .switch {
+        display: flex;
+        gap: 2px;
+        background: #17171b;
+        border: 1px solid #29292e;
+        padding: 3px;
+        border-radius: 8px;
+      }
+      .switch button {
+        min-height: 28px;
+        padding: 4px 10px;
+        font-size: 13px;
+        color: #b9b9c3;
+      }
+      .switch button[aria-pressed="true"] {
+        background: #303037;
+        color: white;
+        box-shadow: 0 1px 3px #0005;
+      }
+      .switch button:disabled {
+        opacity: 0.42;
+        cursor: default;
+      }
+      .switch[hidden] {
+        display: none;
+      }
+      #ab button[aria-pressed="true"] {
+        background: #1266d6;
+      }
+      .screen {
+        position: relative;
+        display: grid;
+        place-items: center;
+        isolation: isolate;
+        border-radius: 9px;
+        overflow: hidden;
+        background: #030304;
+        border: 1px solid #242428;
+      }
+      video {
+        display: block;
+        width: 100%;
+        height: clamp(386px, 57dvh, 740px);
+        object-fit: contain;
+      }
+      .copy {
+        margin: 14px 0 4px;
+        flex-wrap: wrap;
+      }
+      .copy span {
+        font-size: 18px;
+        letter-spacing: -0.5px;
+      }
+      .copy time {
+        margin-left: auto;
+      }
+      time,
+      .num,
+      header small {
+        font:
+          12px ui-monospace,
+          Menlo,
+          monospace;
+        color: #a6a6b0;
+      }
+      p {
+        margin: 0;
+        color: #a8a8b2;
+      }
+      .links {
+        border-top: 1px solid #24242a;
+        margin-top: 18px;
+        padding-top: 15px;
+        flex-wrap: wrap;
+      }
+      .links a,
+      .links button {
+        font-size: 13px;
+        color: #dbdbe2;
+        border-color: #34343b;
+      }
+      .links .launch {
+        margin-left: auto;
+        background: #1166df;
+        color: white;
+        border-color: #297afa;
+      }
+      .links .launch:hover {
+        background: #2577e9;
+      }
+      details {
+        margin-top: 16px;
+        max-width: 65ch;
+        color: #acacb7;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 13px;
+        padding: 5px 0;
+      }
+      details p {
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 7px 0;
+      }
+      nav {
+        display: grid;
+        align-content: start;
+        gap: 3px;
+        border-left: 1px solid #24242a;
+        padding-left: 17px;
+      }
+      nav button {
+        gap: 12px;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 7px 9px;
+        width: 100%;
+      }
+      nav button[aria-pressed="true"] {
+        background: #13243d;
+        border-color: #21416e;
+      }
+      nav img {
+        width: 63px;
+        height: 53px;
+        object-fit: cover;
+        border-radius: 4px;
+        background: #18181c;
+      }
+      nav span {
+        display: grid;
+        font-size: 14px;
+        letter-spacing: -0.15px;
+      }
+      nav .num {
+        grid-row: 2;
+        margin-top: 2px;
+      }
+      @media (max-width: 850px) {
+        header,
+        main {
+          padding-inline: 15px;
+        }
+        main {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 10px;
+        }
+        nav {
+          grid-row: 1;
+          display: flex;
+          overflow-x: auto;
+          border: none;
+          gap: 6px;
+          padding: 0 0 7px;
+          scrollbar-width: thin;
+        }
+        nav button {
+          width: auto;
+          flex: none;
+          padding: 5px 8px;
+          gap: 7px;
+        }
+        nav img {
+          width: 39px;
+          height: 38px;
+        }
+        nav .num {
+          display: none;
+        }
+        header {
+          height: 50px;
+        }
+        .bar {
+          gap: 6px;
+        }
+        .bar h1 {
+          font-size: 21px;
+        }
+        video {
+          height: clamp(308px, 54dvh, 530px);
+        }
+        .screen[data-wide="true"] video {
+          height: auto;
+          aspect-ratio: 16/9;
+        }
+        .links .launch {
+          margin: 0;
+        }
+        .links {
+          gap: 6px;
+        }
+        .links a {
+          flex: auto;
+        }
+      }
+      @media (max-width: 600px), (min-width: 851px) and (max-width: 1060px) {
+        .bar h1 {
+          width: 100%;
+          margin-bottom: 4px;
+        }
+        .switch:last-child {
+          margin-left: auto;
+        }
+        .copy time {
+          margin: 0;
+        }
+        .copy span {
+          font-size: 16px;
+        }
+        header small {
+          font-size: 11px;
+        }
+      }
+      @media (max-width: 435px) {
+        .bar {
+          gap: 4px;
+          justify-content: space-between;
+        }
+        .switch {
+          gap: 0;
+          padding: 2px;
+        }
+        .switch:last-child {
+          margin: 0;
+        }
+        .switch button {
+          padding: 5px clamp(4px, 1.5vw, 7px);
+          font-size: 12px;
+        }
+        header span {
+          display: none;
+        }
+        header {
+          gap: 7px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <svg
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linejoin="round"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <rect x="3" y="9" width="18" height="12" rx="2" />
+        <path d="M3 9 2 5l17-4 1 4zM8 8l2-5m3 4 2-5M10 12l5 3-5 3z" />
+      </svg>
+      <strong>Video Creation</strong><span> / </span>Director<small
+        id="count"
+      ></small>
+    </header>
+    <main>
+      <article>
+        <div class="bar">
+          <h1 id="title"></h1>
+          <div class="switch" id="ab" role="group" aria-label="Primera frase">
+            <button data-value="a" aria-pressed="true">Inicio A</button>
+            <button data-value="b" aria-pressed="false">Inicio B</button>
+          </div>
+          <div
+            class="switch"
+            id="duration"
+            role="group"
+            aria-label="Duración"
+          ></div>
+          <div class="switch" id="format" role="group" aria-label="Formato">
+            <button data-value="9x16" aria-pressed="true">9:16</button>
+            <button data-value="16x9" aria-pressed="false">16:9</button>
+          </div>
+        </div>
+        <div class="screen" id="screen">
+          <video controls playsinline preload="auto"></video>
+        </div>
+        <div class="copy" aria-live="polite">
+          <span id="line"></span><time id="range"></time>
+        </div>
+        <p id="idea"></p>
+        <div class="links">
+          <a id="movie" download>MP4</a>
+          <a id="captions" download>Subtítulos</a>
+          <a id="project" download>Proyecto editable</a>
+          <a id="launch" class="launch" target="_blank" rel="noopener"
+            >Abrir en Director ↗</a
+          >
+        </div>
+        <details>
+          <summary>Cómo comparar y editar</summary>
+          <p>
+            Al cambiar de inicio se repite la apertura con la misma música.
+            Cambiar de formato conserva el instante del vídeo. Los dos MP4 se
+            renderizaron por separado.
+          </p>
+          <p id="proof"></p>
+          <p>
+            Abre el proyecto ZIP desde el estudio para recuperar las dos
+            revisiones. «Abrir en Director» inicia la receta en el servidor
+            local del puerto 4617. Los vídeos y los subtítulos se pueden abrir
+            sin conexión.
+          </p>
+        </details>
+      </article>
+      <nav id="list" aria-label="Películas"></nav>
+    </main>
+    <script>
+      const samples = /*SAMPLES*/ [];
+      const el = (id) => document.getElementById(id);
+      const video = document.querySelector("video");
+      const directions = samples.filter(
+        (item, index) => samples.findIndex((x) => x.id === item.id) === index,
+      );
+      const lengths = [...new Set(samples.map((s) => s.seconds))].sort(
+        (a, b) => a - b,
+      );
+      let shape = "9x16",
+        variant = "a",
+        index = 0,
+        seconds = samples[0].seconds;
+      el("count").textContent =
+        directions.length + " estilos · " + samples.length * 4 + " MP4";
+      for (const n of lengths) {
+        const option = document.createElement("button");
+        option.dataset.value = n;
+        option.textContent = n + " s";
+        el("duration").append(option);
+      }
+      el("duration").hidden = lengths.length < 2;
+      function reveal() {
+        const list = el("list"),
+          selected = list.children[index];
+        if (list.scrollWidth > list.clientWidth)
+          list.scrollLeft +=
+            selected.getBoundingClientRect().left -
+            list.getBoundingClientRect().left +
+            (selected.clientWidth - list.clientWidth) / 2;
+      }
+      directions.forEach(({ name, id, key }, i) => {
+        const button = document.createElement("button"),
+          img = document.createElement("img");
+        img.alt = "";
+        img.src = key + "-16x9-gallery.jpg";
+        const caption = document.createElement("span"),
+          tag = document.createElement("small");
+        caption.textContent = name;
+        tag.textContent = "vc-" + id;
+        tag.className = "num";
+        caption.append(tag);
+        button.append(img, caption);
+        button.onclick = () => {
+          index = i;
+          render(0, true);
+          reveal();
+        };
+        el("list").append(button);
+      });
+      function group(id, onSelect) {
+        for (const b of el(id).children)
+          b.onclick = () => onSelect(b.dataset.value);
+      }
+      function indicate(id, key) {
+        Array.from(el(id).children).forEach((b, i) =>
+          b.setAttribute(
+            "aria-pressed",
+            String((b.dataset.value ?? i) === key),
+          ),
+        );
+      }
+      group("ab", (v) => {
+        variant = v;
+        render(0, true);
+      });
+      group("format", (key) => {
+        shape = key;
+        render(video.currentTime, !video.paused);
+      });
+      group("duration", (value) => {
+        seconds = Number(value);
+        render(0, true);
+      });
+      window.addEventListener("resize", reveal);
+      function render(time = 0, play = false) {
+        const cuts = samples.filter((row) => row.id === directions[index].id);
+        const item = cuts.find((row) => row.seconds === seconds) ?? cuts[0],
+          ext = variant === "a" ? "" : "-b";
+        seconds = item.seconds;
+        for (const option of el("duration").children)
+          option.disabled = !cuts.some(
+            (row) => row.seconds === Number(option.dataset.value),
+          );
+        const base = item.key + "-" + shape;
+        video.pause();
+        video.setAttribute(
+          "aria-label",
+          item.name +
+            " · " +
+            seconds +
+            " segundos · Inicio " +
+            variant.toUpperCase(),
+        );
+        video.src = base + ext + ".mp4";
+        if (time > 0) video.currentTime = time;
+        if (play) video.play().catch(() => {});
+        el("screen").dataset.wide = shape === "16x9";
+        el("title").textContent = item.name;
+        el("idea").textContent = item.idea;
+        el("line").textContent = variant === "a" ? item.opening : item.other;
+        el("range").textContent =
+          "Cambio 0 – " +
+          (item.end / 30).toLocaleString("es-ES", {
+            maximumFractionDigits: 2,
+          }) +
+          " s";
+        el("proof").textContent =
+          "Los " +
+          item[shape].identicalTail +
+          " fotogramas posteriores a la apertura coinciden en ambas versiones. El audio es idéntico.";
+        el("movie").href = video.src;
+        el("project").href = item.key + ".zip";
+        el("captions").href = item.key + ext + ".srt";
+        el("launch").href =
+          "http://127.0.0.1:4617/home?director=1&language=es&skill=" +
+          item.id +
+          "&seconds=" +
+          seconds +
+          "&channel=" +
+          (shape === "16x9" ? "x" : "instagram") +
+          "&variant=" +
+          variant.toUpperCase();
+        indicate("list", index);
+        indicate("ab", variant);
+        indicate("duration", String(seconds));
+        indicate("format", shape);
+      }
+      render();
+    </script>
+  </body>
+</html>

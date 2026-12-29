@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Orbital study · Video Creation</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        padding: 28px clamp(16px, 5vw, 72px) 60px;
+        max-width: 1376px;
+        background: #0b0c0e;
+        color: #f3f4f6;
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+      }
+      header,
+      .row,
+      nav,
+      footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      header {
+        padding-bottom: 18px;
+        border-bottom: 1px solid #2a2c30;
+      }
+      header b {
+        letter-spacing: -0.04em;
+        font-size: 17px;
+      }
+      small,
+      output,
+      nav,
+      button {
+        font:
+          13px/1.4 ui-monospace,
+          monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      small,
+      p,
+      footer {
+        color: #b6bac1;
+      }
+      h1 {
+        font-size: clamp(34px, 4vw, 54px);
+        line-height: 1.04;
+        letter-spacing: -0.055em;
+        margin: 36px 0 8px;
+      }
+      p {
+        margin: 0 0 22px;
+        max-width: 70ch;
+      }
+      figure {
+        margin: 0;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #303238;
+        border-radius: 10px;
+        aspect-ratio: 16/9;
+        background: #080808;
+        --split: 72%;
+      }
+      img,
+      video {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      figure img {
+        position: absolute;
+        inset: 0;
+      }
+      #after {
+        clip-path: inset(0 0 0 var(--split));
+      }
+      figure:after {
+        content: "";
+        position: absolute;
+        left: var(--split);
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: white;
+        pointer-events: none;
+      }
+      .row {
+        margin-top: 15px;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex: 1;
+      }
+      input {
+        accent-color: #ff633b;
+        width: 100%;
+        min-width: 0;
+        cursor: ew-resize;
+      }
+      nav {
+        justify-content: flex-start;
+        gap: 6px;
+        margin: 20px 0;
+      }
+      button,
+      summary {
+        cursor: pointer;
+      }
+      button {
+        padding: 8px 12px;
+        color: #d4d7db;
+        border: 1px solid #373b40;
+        border-radius: 6px;
+        background: #191b1e;
+      }
+      button:hover {
+        border-color: #a6a7aa;
+      }
+      button[aria-pressed="true"] {
+        background: #ff714a;
+        color: #130b07;
+        border-color: #ff714a;
+      }
+      :focus-visible {
+        outline: 3px solid #90c6ff;
+        outline-offset: 3px;
+      }
+      output {
+        display: block;
+        color: #ffab94;
+      }
+      details {
+        border-block: 1px solid #2c2e33;
+        margin: 24px 0;
+        padding: 16px 0;
+      }
+      video {
+        margin-top: 16px;
+        max-height: 70vh;
+      }
+      a {
+        color: #b3d3ff;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b>Video Creation</b><small>MCP &nbsp; / &nbsp; Local edit review</small>
+    </header>
+    <main>
+      <h1>Orbital study</h1>
+      <p>
+        One scale key on the Helix layer at frame 80. Move the divider to
+        compare both revisions, then check where the change begins and ends.
+      </p>
+      <figure>
+        <img
+          id="before"
+          alt="Original orange helix in Orbital study"
+          width="1280"
+          height="720"
+        />
+        <img
+          id="after"
+          alt="Helix after adding the scale key"
+          width="1280"
+          height="720"
+        />
+      </figure>
+      <div class="row">
+        <small>r0 · Original</small
+        ><label
+          ><input
+            id="wipe"
+            aria-label="Original visible on the left, in percent"
+            type="range"
+            min="0"
+            max="100"
+            value="72" /></label
+        ><small>r1 · Edit</small>
+      </div>
+      <nav aria-label="Preview frames">Frame</nav>
+      <output aria-live="polite"></output>
+      <details>
+        <summary>Play the edited MP4 · 6 seconds · Silent</summary>
+        <video
+          src="variant.mp4"
+          controls
+          muted
+          loop
+          playsinline
+          preload="none"
+        ></video>
+      </details>
+    </main>
+    <footer>
+      <span>Restored as r2. All eight previews match r0.</span
+      ><a href="report.json">Inspect the verification report</a>
+    </footer>
+    <script>
+      const nav = document.querySelector("nav");
+      const wipe = document.querySelector("#wipe");
+      wipe.oninput = () =>
+        document
+          .querySelector("figure")
+          .style.setProperty("--split", wipe.value + "%");
+      function show(frame) {
+        for (const id of ["before", "after"])
+          document.getElementById(id).src = id + "-" + frame + ".png";
+        for (const button of nav.querySelectorAll("button"))
+          button.setAttribute(
+            "aria-pressed",
+            String(Number(button.textContent) === frame),
+          );
+        document.querySelector("output").textContent =
+          "Frame " +
+          frame +
+          (frame >= 37 && frame < 124
+            ? " · Different pixels"
+            : " · Identical pixels");
+      }
+      for (const frame of [0, 36, 37, 80, 90, 123, 124, 179]) {
+        const button = document.createElement("button");
+        button.textContent = frame;
+        button.onclick = () => show(frame);
+        nav.append(button);
+      }
+      document.querySelector("details").ontoggle = (event) => {
+        if (!event.currentTarget.open) document.querySelector("video").pause();
+      };
+      show(80);
+    </script>
+  </body>
+</html>

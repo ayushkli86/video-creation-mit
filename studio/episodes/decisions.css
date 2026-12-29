@@ -1,0 +1,44 @@
+/* Proposal decision history. Application chrome only. */
+
+.decision-history {
+  padding: 0 12px;
+  background: var(--vc-panel);
+  border-bottom: 1px solid var(--vc-rule);
+}
+.decision-history > summary {
+  cursor: pointer;
+  padding: 10px 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--vc-label);
+}
+.decision-history > summary .micro {
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.decision-history > .stack {
+  gap: 6px;
+  padding-bottom: 10px;
+}
+.cue.decision {
+  background: var(--vc-black);
+  font-size: 12px;
+}
+.cue.decision .micro {
+  color: var(--vc-dim);
+}
+.cue.decision .logo {
+  width: 15px;
+  height: 15px;
+}
+.decision-status {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--vc-label);
+}
+.decision[data-status="accepted"] .decision-status {
+  color: var(--vc-approved);
+}
+.decision[data-status="superseded"] .decision-status {
+  color: var(--vc-link);
+}

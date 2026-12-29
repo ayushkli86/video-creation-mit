@@ -1,0 +1,23 @@
+name: Suggest an improvement
+description: Describe an editing task or a workflow that is difficult today.
+title: "[Idea] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to make?
+      description: Describe your starting material, desired result and current workaround. Use invented examples and omit client data.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How would we know it works?
+      description: Describe one small example. Include what must stay unchanged, how you would review it and how to undo it.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Where should it work?
+      description: Consider the browser, MCP, local or self-hosted mode, and any offline or accessibility needs.

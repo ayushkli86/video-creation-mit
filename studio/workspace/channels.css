@@ -1,0 +1,433 @@
+/* Channel profiles, delivery rehearsal and rights. Scoped to those tools. */
+#workspace-panel
+  .tool-body:is(
+    [data-panel="accounts"],
+    [data-panel="rehearsal"],
+    [data-panel="rights"]
+  ) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+#workspace-panel
+  .tool-body:is(
+    [data-panel="accounts"],
+    [data-panel="rehearsal"],
+    [data-panel="rights"]
+  )
+  > * {
+  width: 100%;
+  max-width: 100%;
+}
+#workspace-panel
+  .tool-body:is(
+    [data-panel="accounts"],
+    [data-panel="rehearsal"],
+    [data-panel="rights"]
+  )
+  > .ws-section {
+  background: var(--vc-panel);
+  border-color: var(--vc-rule);
+}
+#workspace-panel .ch-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#workspace-panel .ch-strip .ch-private {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  gap: 9px;
+  color: var(--vc-label);
+  font:
+    450 13px/1.45 Geist,
+    system-ui,
+    sans-serif;
+}
+#workspace-panel .ch-strip .ch-private::before {
+  width: 15px;
+  height: 15px;
+}
+.ch-current {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid var(--vc-border);
+  background: var(--vc-shell);
+  border-radius: 8px;
+  overflow: clip;
+}
+.ch-current .delivery-frame {
+  background: var(--vc-black);
+  align-self: center;
+  justify-self: center;
+  object-fit: contain;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: clamp(240px, 45dvh, 444px);
+}
+#workspace-panel .ch-current > .ws-section {
+  box-shadow: none;
+  background: var(--vc-work);
+  border: none;
+  border-radius: 0;
+  gap: 12px;
+}
+#workspace-panel .ch-current h3.ch-label {
+  font-size: 18px;
+  font-weight: 570;
+  letter-spacing: -0.02em;
+}
+#workspace-panel .ch-current .ch-dest .logo {
+  width: 20px;
+  height: 20px;
+}
+.ch-active {
+  font-size: 12px;
+  color: var(--vc-link);
+  margin-left: auto;
+}
+#workspace-panel
+  :is(.accounts-destination, .rehearsal-channel).is-compact
+  .ch-actions {
+  margin-top: auto;
+}
+#workspace-panel .accounts-form .ch-profile-block {
+  border-top: 0;
+}
+#workspace-panel .ch-identity {
+  background: var(--vc-work);
+  border-color: var(--vc-border);
+  gap: 6px;
+  padding-block: 12px;
+}
+#workspace-panel .ch-check.ws-section {
+  display: grid;
+  gap: 10px;
+}
+#workspace-panel .ch-banner,
+#workspace-panel .ch-dest {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+#workspace-panel .ch-dest h2,
+#workspace-panel .ch-dest h3 {
+  margin: 0;
+  min-width: 0;
+}
+#workspace-panel .ch-dest h2 {
+  font:
+    555 20px/1.2 Geist,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+#workspace-panel .ch-kicker {
+  margin: 4px 0 0;
+  color: var(--vc-dim);
+  font:
+    11px/1.4 Mono,
+    monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#workspace-panel .ch-private {
+  color: var(--vc-label);
+  font:
+    11.5px/1.4 Mono,
+    monospace;
+}
+#workspace-panel .ch-meta {
+  margin: 0;
+  color: var(--vc-label);
+  font:
+    12px/1.5 Mono,
+    monospace;
+  overflow-wrap: anywhere;
+}
+#workspace-panel .ch-label,
+#workspace-panel .ch-profile {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#workspace-panel .ch-profile {
+  margin: 0;
+  color: var(--vc-fg);
+  font:
+    550 16px/1.3 Geist,
+    system-ui,
+    sans-serif;
+}
+#workspace-panel .ch-profile-block {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 0 2px;
+  border-top: 1px solid var(--vc-rule);
+}
+#workspace-panel .ch-next {
+  margin: 0;
+  color: var(--vc-link);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+#workspace-panel .ch-blockers,
+#workspace-panel .ch-reminders {
+  display: grid;
+  gap: 6px;
+}
+#workspace-panel .ch-current .ch-settings {
+  grid-template-columns: repeat(auto-fit, minmax(min(204px, 100%), 1fr));
+}
+#workspace-panel
+  .accounts-destination.is-dirty
+  :is(.ch-blockers, .ch-reminders) {
+  display: none;
+}
+#workspace-panel .ws-chip.is-pending {
+  color: var(--vc-protected);
+  border-color: currentColor;
+  background: transparent;
+}
+#workspace-panel .accounts-destination.is-dirty .ch-settings {
+  border-left: 2px solid var(--vc-protected);
+  padding-left: 10px;
+}
+#workspace-panel .accounts-destination.is-compact,
+#workspace-panel .rehearsal-channel.is-compact {
+  background: var(--vc-work);
+  gap: 8px;
+  padding-block: 12px;
+  min-width: 0;
+}
+#workspace-panel .accounts-destination .logo,
+#workspace-panel .rehearsal-channel .logo,
+#workspace-panel .ch-identity .logo {
+  width: 16px;
+  height: 16px;
+}
+#workspace-panel .ws-chip.is-ready {
+  color: #b7e0c2;
+  background: #132018;
+  border-color: #2d5a3c;
+}
+#workspace-panel .ws-chip.is-blocked {
+  color: #efd3a7;
+  background: #211b13;
+  border-color: #58422f;
+}
+#workspace-panel .ch-more {
+  min-width: 0;
+  border-top: 1px solid var(--vc-rule);
+  padding-top: 8px;
+}
+#workspace-panel .ch-more summary {
+  cursor: pointer;
+  color: var(--vc-label);
+  font-size: 12.5px;
+}
+#workspace-panel .ch-more[open] > *:not(summary) {
+  margin-top: 10px;
+}
+#workspace-panel .ch-consent {
+  align-items: flex-start;
+  color: var(--vc-label);
+  font-size: 12.5px;
+}
+#workspace-panel .ch-scope {
+  gap: 8px 14px;
+}
+#workspace-panel .ch-profile-row,
+#workspace-panel .ch-asset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+}
+#workspace-panel .ch-actions {
+  justify-content: flex-start;
+}
+#workspace-panel .rights-summary .project-label {
+  min-width: 0;
+  padding: 0;
+  border-bottom: 0;
+}
+#workspace-panel .rights-summary .ws-stack {
+  min-width: 0;
+  gap: 8px;
+}
+#workspace-panel .rights-summary .rights-state {
+  gap: 10px;
+}
+#workspace-panel .rights-summary .ch-meta {
+  margin-left: auto;
+}
+#workspace-panel .rights-summary .project-label img {
+  width: min(30%, 120px);
+}
+@container (min-width:720px) {
+  #workspace-panel .rights-summary.ch-identity {
+    display: grid;
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.55fr);
+    gap: 22px;
+    align-items: center;
+  }
+  #workspace-panel .rights-summary .ws-stack {
+    padding-left: 22px;
+    border-left: 1px solid var(--vc-border);
+  }
+}
+#workspace-panel .rights-steps {
+  margin: 2px 0;
+  padding-left: 1.35em;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--vc-label);
+}
+#workspace-panel .rights-steps li + li {
+  margin-top: 8px;
+}
+#workspace-panel .rights-steps li::marker {
+  color: var(--vc-link);
+}
+#workspace-panel .rights-form .ws-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 10px;
+}
+#workspace-panel .rights-form fieldset {
+  border: 1px solid var(--vc-border);
+  border-radius: var(--vc-radius);
+}
+#workspace-panel .rights-form fieldset label {
+  font-size: 12px;
+}
+@container (max-width: 699px) {
+  #workspace-panel .ch-current .delivery-frame {
+    display: none;
+  }
+  #workspace-panel .ch-current .ch-active {
+    display: none;
+  }
+  #workspace-panel .ch-strip button {
+    min-height: 44px;
+  }
+}
+@container (min-width: 700px) {
+  .ch-current {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.9fr);
+  }
+}
+@container (min-width: 820px) {
+  #workspace-panel .tool-body[data-panel="accounts"],
+  #workspace-panel .tool-body[data-panel="rehearsal"] {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  #workspace-panel
+    .tool-body[data-panel="accounts"]
+    > :not(.accounts-destination),
+  #workspace-panel
+    .tool-body[data-panel="accounts"]
+    > .accounts-destination:not(.is-compact),
+  #workspace-panel
+    .tool-body[data-panel="rehearsal"]
+    > :not(.rehearsal-channel),
+  #workspace-panel
+    .tool-body[data-panel="rehearsal"]
+    > .rehearsal-channel:not(.is-compact) {
+    grid-column: 1 / -1;
+  }
+  #workspace-panel .tool-body[data-panel="rights"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+  }
+  #workspace-panel .tool-body[data-panel="rights"] > .ch-strip,
+  #workspace-panel .tool-body[data-panel="rights"] > .rights-summary {
+    grid-column: 1 / -1;
+  }
+  #workspace-panel .tool-body[data-panel="rights"] > .rights-declared {
+    grid-column: 1;
+  }
+  #workspace-panel .tool-body[data-panel="rights"] > .rights-add {
+    grid-column: 1;
+  }
+  #workspace-panel
+    .tool-body[data-panel="rights"]
+    > .rights-declared
+    + .rights-add {
+    grid-column: 2;
+  }
+  #workspace-panel .tool-body[data-panel="rights"] > .rights-review {
+    grid-column: 2;
+  }
+  #workspace-panel
+    .tool-body[data-panel="rights"]
+    > .rights-declared:has(+ .rights-add) {
+    grid-row: span 2;
+  }
+}
+@media (max-width: 760px) {
+  #workspace-panel .ch-profile-row,
+  #workspace-panel .ch-asset {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #workspace-panel .ch-dest h2 {
+    font-size: 18px;
+  }
+  #workspace-panel
+    .tool-body:is(
+      [data-panel="accounts"],
+      [data-panel="rehearsal"],
+      [data-panel="rights"]
+    )
+    .ch-actions
+    > button {
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+  #workspace-panel
+    .tool-body:is(
+      [data-panel="accounts"],
+      [data-panel="rehearsal"],
+      [data-panel="rights"]
+    )
+    input:not([type="checkbox"], [type="range"]),
+  #workspace-panel
+    .tool-body:is(
+      [data-panel="accounts"],
+      [data-panel="rehearsal"],
+      [data-panel="rights"]
+    )
+    select {
+    min-height: 44px;
+  }
+}
+@media (max-width: 390px) {
+  #workspace-panel .ch-identity,
+  #workspace-panel .accounts-destination,
+  #workspace-panel .rehearsal-channel {
+    padding: 12px;
+  }
+  #workspace-panel .ch-banner {
+    gap: 6px;
+  }
+}
+@media (max-width: 320px) {
+  #workspace-panel .ch-profile {
+    font-size: 15px;
+  }
+  #workspace-panel .ch-meta,
+  #workspace-panel .ch-private {
+    font-size: 11px;
+  }
+}

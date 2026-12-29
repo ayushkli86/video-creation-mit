@@ -1,0 +1,275 @@
+/* Precision tools: motion curves, frame notes, speech cuts.
+   Selectors stay inside the workspace panel and these three tools. */
+
+#workspace-panel .motion-lab,
+#workspace-panel .notes-lab,
+#workspace-panel [data-panel="speech"] {
+  color: var(--vc-fg);
+}
+
+#workspace-panel .motion-lab .ws-note,
+#workspace-panel .notes-lab .ws-note,
+#workspace-panel [data-panel="speech"] .ws-note {
+  color: var(--vc-label);
+}
+
+#workspace-panel .motion-status,
+#workspace-panel .notes-head .ws-row,
+#workspace-panel .speech-head .ws-row {
+  gap: 8px;
+}
+
+#workspace-panel .notes-clock,
+#workspace-panel .notes-pin,
+#workspace-panel .notes-interval,
+#workspace-panel .speech-clock,
+#workspace-panel .speech-selection {
+  margin: 0;
+  font:
+    12px/1.5 Mono,
+    monospace;
+  color: var(--vc-link);
+}
+
+#workspace-panel .notes-pin,
+#workspace-panel .notes-interval {
+  color: var(--vc-fg);
+}
+
+#workspace-panel .notes-consequence,
+#workspace-panel .speech-consequence,
+#workspace-panel .speech-selection {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--vc-outline);
+  border-radius: var(--vc-radius);
+  background: var(--vc-wash);
+  color: var(--vc-fg);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+#workspace-panel .speech-selection {
+  font-family: Geist, system-ui, sans-serif;
+}
+
+#workspace-panel .notes-help,
+#workspace-panel .speech-help,
+#workspace-panel .motion-help {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 12px;
+  margin: 0;
+}
+
+#workspace-panel .notes-help dt,
+#workspace-panel .speech-help dt {
+  font:
+    11px Mono,
+    monospace;
+  color: var(--vc-link);
+}
+
+#workspace-panel .notes-help dd,
+#workspace-panel .speech-help dd {
+  margin: 0;
+  color: var(--vc-label);
+  font-size: 12.5px;
+}
+
+#workspace-panel .notes-lab .note-desk {
+  align-items: start;
+}
+
+#workspace-panel .notes-lab .note-desk > .notes-clock,
+#workspace-panel .notes-lab .note-desk > .notes-pin,
+#workspace-panel .notes-lab .notes-help {
+  grid-column: 1 / -1;
+}
+
+#workspace-panel .notes-lab .notes-help {
+  padding-top: 4px;
+  border-top: 1px solid var(--vc-rule);
+}
+
+#workspace-panel .notes-lab .note-preview {
+  background: var(--vc-black);
+  border-color: var(--vc-border);
+}
+
+#workspace-panel .notes-lab .note-scrub output,
+#workspace-panel .notes-lab .note-scrub .ws-note {
+  font-family: Mono, monospace;
+}
+
+#workspace-panel .notes-thread[aria-current="true"] {
+  border-color: var(--vc-link);
+  background: var(--vc-wash);
+}
+
+#workspace-panel .notes-thread .notes-interval {
+  color: var(--vc-link);
+}
+
+#workspace-panel .speech-ruler {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  padding: 10px 12px 8px;
+  background: var(--vc-black);
+  border: 1px solid var(--vc-rule);
+  border-radius: var(--vc-radius);
+}
+
+#workspace-panel .speech-wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--vc-link);
+  pointer-events: none;
+}
+#workspace-panel .speech-ruler-lane {
+  position: relative;
+  height: 58px;
+  background: var(--vc-panel);
+  border: 1px solid var(--vc-rule);
+  overflow: hidden;
+}
+
+#workspace-panel .speech-ruler-cut,
+#workspace-panel .speech-ruler-skip,
+#workspace-panel .speech-ruler-silence,
+#workspace-panel .speech-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+#workspace-panel .speech-ruler-cut {
+  background: #1a2740;
+}
+
+#workspace-panel .speech-ruler-skip {
+  background: #5034f966;
+  pointer-events: none;
+}
+
+#workspace-panel .speech-ruler-silence {
+  min-height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #8a6230;
+  opacity: 0.85;
+}
+
+#workspace-panel .speech-ruler-silence[aria-pressed="true"] {
+  background: #c4923a;
+  opacity: 1;
+  outline: 1px solid #ffd69e;
+  outline-offset: -1px;
+}
+
+#workspace-panel .speech-playhead {
+  width: 3px;
+  background: var(--vc-blue);
+  box-shadow: 0 0 0 1px var(--vc-black);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+#workspace-panel .speech-ruler-ticks {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font:
+    11px Mono,
+    monospace;
+  color: var(--vc-label);
+}
+
+#workspace-panel .speech-ruler-legend {
+  margin: 0;
+  color: var(--vc-label);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#workspace-panel .speech-silence,
+#workspace-panel .speech-skip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+}
+
+#workspace-panel .speech-silence.is-selected,
+#workspace-panel .speech-silence[aria-current="true"] {
+  border-color: var(--vc-link);
+  background: var(--vc-wash);
+}
+
+#workspace-panel .speech-silence-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+#workspace-panel .speech-silence label {
+  font:
+    12px Mono,
+    monospace;
+  color: var(--vc-fg);
+}
+
+#workspace-panel .speech-before {
+  color: var(--vc-label);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+#workspace-panel .speech-after {
+  color: var(--vc-fg);
+}
+
+#workspace-panel .speech-diff {
+  display: grid;
+  gap: 6px;
+}
+
+#workspace-panel [data-panel="speech"] .opening-copy .micro {
+  font-family: Mono, monospace;
+}
+
+@media (max-width: 720px) {
+  #workspace-panel .notes-lab .note-desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #workspace-panel .speech-silence,
+  #workspace-panel .speech-skip {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  #workspace-panel .speech-silence .ws-actions,
+  #workspace-panel .speech-skip .ws-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  #workspace-panel .notes-help,
+  #workspace-panel .speech-help,
+  #workspace-panel .motion-help {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #workspace-panel .speech-ruler-ticks {
+    flex-wrap: wrap;
+  }
+  #workspace-panel [data-panel="speech"] .ws-actions > button,
+  #workspace-panel .notes-form .ws-actions > button,
+  #workspace-panel .motion-actions > button {
+    min-height: 40px;
+  }
+}

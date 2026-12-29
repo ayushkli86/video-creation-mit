@@ -1,0 +1,59 @@
+# One isolated installation per customer. Use a distinct Compose project name
+# per customer so volumes and networks never mix: docker compose -p acme up
+name: video-creation
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: video-creation:0.1.0
+    init: true
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=512m
+    ports:
+      - "127.0.0.1:4617:4617"
+    environment:
+      NODE_ENV: production
+      PORT: "4617"
+      VC_DATA: /data
+      VC_SELF_HOST: "1"
+      VC_PUBLIC_ORIGIN: ${VC_PUBLIC_ORIGIN:-http://127.0.0.1:4617}
+      VC_OWNER_PASSWORD:
+      VC_EDITOR_PASSWORD:
+      VC_REVIEWER_PASSWORD:
+      VC_OWNER_PASSWORD_FILE:
+      VC_EDITOR_PASSWORD_FILE:
+      VC_REVIEWER_PASSWORD_FILE:
+      VC_USERS_FILE:
+      VC_STORAGE_QUOTA_GIB:
+      VC_AI_ENABLED: ${VC_AI_ENABLED:-0}
+      VC_AI_PROVIDER:
+      VC_AI_MODEL:
+      VC_AI_MODELS:
+      VC_VIDEO_MODELS:
+      VC_AI_INPUT_USD_PER_MILLION:
+      VC_AI_OUTPUT_USD_PER_MILLION:
+      VC_AI_BUDGET_USD:
+      VC_AI_MAX_JOB_USD:
+      VC_AI_OPENAI_API_KEY:
+      VC_AI_ANTHROPIC_API_KEY:
+      VC_AI_XAI_API_KEY:
+    volumes:
+      - vc-data:/data
+    networks:
+      - isolated
+
+networks:
+  isolated:
+    driver: bridge
+
+volumes:
+  vc-data:

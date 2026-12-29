@@ -1,0 +1,44 @@
+name: Report a bug
+description: Help reproduce a problem in the editor, setup, MCP or private hosting.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For security issues use the private channel in SECURITY.md. Use a bundled example or synthetic data. Remove credentials, account names, full local paths, private footage and model prompts before sharing.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did this happen?
+      options:
+        - Installation
+        - Home or Director
+        - Layers
+        - Episode studio
+        - MCP
+        - Review or delivery
+        - Self-hosting
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this?
+      description: Include the example project, revision, frame numbers and destination where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What did you expect, and what happened instead?
+      description: Mention any change to an approved interval or other project.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Give the commit or version, OS, CPU architecture, browser and Node and FFmpeg versions. Redact personal paths from any doctor output.
+    validations:
+      required: true

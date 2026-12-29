@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <title>Home · Video Creation</title>
+    <link rel="icon" href="/episodes/mark.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/geist.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/workspace/theme.css" />
+    <link rel="stylesheet" href="/episodes/home.css" />
+    <link rel="stylesheet" href="/episodes/films.css" />
+    <link rel="stylesheet" href="/episodes/director.css" />
+    <script type="module" src="/episodes/home.js"></script>
+  </head>
+  <body>
+    <div id="desktop">
+      <nav id="desk-tools" class="vc-rail" aria-label="Workspace shortcuts">
+        <a
+          class="rail-home"
+          href="/home"
+          title="Home"
+          aria-label="Video Creation home"
+          ><img src="/episodes/mark.svg" alt="" width="17" height="17"
+        /></a>
+        <button
+          data-shortcut="find"
+          data-icon="search"
+          aria-label="Search library"
+          title="Search library"
+        ></button>
+        <button
+          data-shortcut="projects"
+          data-icon="folder-closed"
+          aria-label="Project library"
+          title="Projects"
+        ></button>
+        <span class="rail-break"></span>
+        <button
+          hidden
+          data-shortcut="quick-import"
+          data-icon="image-plus"
+          aria-label="Add footage"
+          title="Import recording"
+        ></button>
+        <button
+          hidden
+          data-shortcut="from-script"
+          data-icon="text-align-start"
+          aria-label="Write a script"
+          title="Script to video"
+        ></button>
+        <button
+          hidden
+          data-shortcut="templates"
+          data-icon="gallery-vertical-end"
+          aria-label="Browse templates"
+          title="Film templates"
+        ></button>
+        <a
+          href="/motion"
+          data-icon="orbit"
+          aria-label="Open layer editor"
+          title="Layer editor"
+        ></a>
+        <div class="grow"></div>
+        <button
+          data-shortcut="preferences"
+          data-icon="settings-2"
+          aria-label="Workspace settings"
+          title="Settings"
+        ></button>
+      </nav>
+      <aside id="rail" aria-label="Workspace navigation">
+        <div class="identity">
+          <a href="/home" class="wordmark"
+            ><img src="/episodes/mark.svg" width="30" height="30" alt="" />Video
+            Creation</a
+          >
+          <button
+            id="fold"
+            class="icon"
+            data-icon="panel-left"
+            aria-label="Hide navigation"
+            title="Hide navigation"
+          ></button>
+        </div>
+        <button id="new" data-icon="plus" class="new-action">
+          New video <kbd>⌘ N</kbd>
+        </button>
+        <nav class="menu" aria-label="Main">
+          <a href="/home" data-icon="house" aria-current="page">Home</a>
+          <button id="projects" data-nav="projects" data-icon="folder-closed">
+            Projects<span id="count"></span>
+          </button>
+          <button data-nav="calendar" data-icon="calendar-days">
+            Calendar
+          </button>
+          <button data-nav="results" data-icon="chart-no-axes-column">
+            Results
+          </button>
+        </nav>
+        <div class="label" id="tools-label">Create</div>
+        <nav class="menu" id="create-tools" aria-label="Create">
+          <button id="templates" data-icon="gallery-vertical-end" hidden>
+            Film templates
+          </button>
+          <button data-tool="ideas" data-icon="notebook-pen">Storyboard</button>
+          <button data-tool="motion" data-icon="spline">Motion curves</button>
+          <button data-tool="brand" data-icon="swatch-book">Brand kit</button>
+        </nav>
+        <div id="recent-label" class="label">
+          <span>Recent</span
+          ><button
+            class="icon"
+            id="search-projects"
+            data-icon="search"
+            aria-label="Search projects"
+            title="Search projects"
+          ></button>
+        </div>
+        <div id="recents"></div>
+        <div class="grow"></div>
+        <section id="rail-library">
+          <div class="label">
+            <span>Media</span
+            ><button
+              class="icon"
+              id="quick-import"
+              data-icon="plus"
+              title="Import recording"
+              aria-label="Import recording"
+            ></button>
+          </div>
+          <div id="media-bin"></div>
+        </section>
+        <nav class="menu below" aria-label="Utilities">
+          <a href="/motion" data-icon="orbit"
+            >Layer editor<span data-icon="arrow-up-right"></span
+          ></a>
+          <button id="preferences" data-icon="settings-2">Settings</button>
+        </nav>
+        <button id="identity" title="Workspace details">
+          <span class="avatar" data-icon="hard-drive"></span>
+          <span class="who"
+            ><b id="workspace-name">Workspace</b
+            ><small id="role">Connecting…</small></span
+          >
+          <span data-icon="chevrons-up-down"></span>
+        </button>
+      </aside>
+      <button id="scrim" aria-label="Close navigation" hidden></button>
+      <div id="window">
+        <header id="tabs">
+          <button
+            id="expand"
+            class="icon"
+            data-icon="panel-left"
+            aria-label="Show navigation"
+          ></button>
+          <a
+            id="library-tab"
+            href="/home"
+            class="tab active"
+            aria-current="page"
+            data-icon="house"
+            >Home</a
+          >
+          <a
+            id="fitness-tab"
+            class="tab"
+            data-icon="smartphone"
+            href="/motion?scene=fitness"
+            aria-label="Open Fitness App in the layer editor"
+            title="Open Fitness App in the layer editor"
+            ><span>Fitness App</span></a
+          >
+          <div id="open-tabs"></div>
+          <button
+            class="icon"
+            id="add-tab"
+            data-icon="plus"
+            aria-label="New video"
+            title="New video"
+          ></button>
+          <div class="grow"></div>
+          <button
+            class="icon"
+            id="find"
+            data-icon="search"
+            aria-label="Find a project"
+            title="Find a project"
+          >
+            <kbd>⌘ K</kbd>
+          </button>
+          <span class="separator"></span>
+          <button id="status" title="Workspace details">
+            <i></i><span>Connecting</span>
+          </button>
+        </header>
+        <main id="canvas">
+          <div id="main">
+            <section id="create" aria-labelledby="heading">
+              <div class="direction">
+                <header class="intro">
+                  <div class="create-line">
+                    <h1 id="heading">Create a video</h1>
+                    <button
+                      type="button"
+                      class="surface"
+                      data-icon="images"
+                      id="own-montage"
+                      aria-haspopup="dialog"
+                      title="Make a video from several of your own photos and clips"
+                      disabled
+                    >
+                      Photos &amp; clips
+                    </button>
+                    <button
+                      type="button"
+                      class="primary"
+                      data-icon="clapperboard"
+                      id="director"
+                      aria-haspopup="dialog"
+                      disabled
+                    >
+                      AI Director
+                    </button>
+                  </div>
+                  <p id="subtitle">
+                    Pick a skill and model, or start with your own footage.
+                  </p>
+                  <p id="storage-warning" role="status" hidden></p>
+                </header>
+                <div id="paths" role="group" aria-label="Ways to start">
+                  <button
+                    type="button"
+                    id="create-social"
+                    data-icon="smartphone"
+                  >
+                    Create for social
+                  </button>
+                  <a href="/motion" data-icon="orbit">Edit layers</a>
+                  <button type="button" id="path-import" data-icon="upload">
+                    Import
+                  </button>
+                  <button
+                    type="button"
+                    id="path-write"
+                    data-icon="text-align-start"
+                  >
+                    Write
+                  </button>
+                </div>
+                <form id="brief">
+                  <div id="attachment" hidden></div>
+                  <label for="request" class="visually-hidden"
+                    >Video direction or script</label
+                  >
+                  <textarea
+                    rows="3"
+                    maxlength="4800"
+                    id="request"
+                    placeholder="Describe your video, paste a script or drop a clip…"
+                  ></textarea>
+                  <div class="composer-controls">
+                    <button
+                      type="button"
+                      class="circle"
+                      data-icon="plus"
+                      id="attach"
+                      title="Attach media"
+                      aria-label="Attach media"
+                    ></button>
+                    <button
+                      type="button"
+                      class="option"
+                      id="engine"
+                      aria-haspopup="dialog"
+                    >
+                      <span class="studio-icon" data-icon="audio-lines"></span
+                      ><span id="engine-name">Local studio</span
+                      ><i data-icon="chevron-down"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="option"
+                      id="format"
+                      aria-haspopup="dialog"
+                    >
+                      <span id="network-icon"></span
+                      ><span id="network-name">Instagram Reels</span
+                      ><span id="network-short">Reels</span
+                      ><i data-icon="chevron-down"></i>
+                    </button>
+                    <div class="grow"></div>
+                    <button
+                      type="button"
+                      class="icon"
+                      id="examples"
+                      data-icon="sliders-horizontal"
+                      aria-label="Video options"
+                      title="Video options"
+                    ></button>
+                    <button
+                      type="submit"
+                      id="go"
+                      title="Choose clip"
+                      aria-label="Choose clip"
+                    >
+                      <span id="go-label">Choose clip</span>
+                    </button>
+                  </div>
+                  <div id="drop-zone" hidden>
+                    <span data-icon="cloud-upload"
+                      >Drop your photos or clips</span
+                    >
+                  </div>
+                </form>
+                <div id="quick">
+                  <button id="from-script" data-icon="text-align-start">
+                    Write a script
+                  </button>
+                  <button id="import-video" data-icon="upload">
+                    Import video
+                  </button>
+                  <button id="rough-cut" data-icon="scissors">
+                    Find the best cut
+                  </button>
+                  <button id="animate" data-icon="spline">
+                    Animate a title
+                  </button>
+                </div>
+              </div>
+              <section id="showcase" aria-label="Featured scenes" hidden>
+                <video
+                  id="film"
+                  playsinline
+                  muted
+                  loop
+                  preload="none"
+                  aria-hidden="true"
+                  tabindex="-1"
+                  disablepictureinpicture
+                ></video>
+                <div id="feature-actions">
+                  <button
+                    id="feature-prev"
+                    title="Previous scene"
+                    aria-label="Previous scene"
+                    data-icon="chevron-left"
+                  ></button>
+                  <button
+                    id="film-toggle"
+                    aria-label="Play scene preview"
+                    data-icon="play"
+                  ></button>
+                  <button
+                    id="feature-next"
+                    title="Next scene"
+                    aria-label="Next scene"
+                    data-icon="chevron-right"
+                  ></button>
+                  <time id="feature-time">0:00</time>
+                  <input
+                    type="range"
+                    min="0"
+                    max="8"
+                    step="0.01"
+                    value="0"
+                    id="feature-seek"
+                    aria-label="Scene preview time"
+                  />
+                  <button id="feature-open" data-icon="arrow-up-right">
+                    Edit Horizon
+                  </button>
+                </div>
+              </section>
+            </section>
+            <div id="contents" aria-live="polite">
+              <p class="loading">Opening your library…</p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <input
+      type="file"
+      id="file"
+      hidden
+      accept=".mp4,.mov,video/mp4,video/quicktime"
+    />
+    <input type="file" id="bundle" hidden accept=".zip,application/zip" />
+    <dialog id="dialog" aria-labelledby="modal-heading">
+      <div class="dialog-heading">
+        <h2 id="modal-heading"></h2>
+        <button
+          class="icon"
+          id="dismiss"
+          data-icon="x"
+          aria-label="Close"
+        ></button>
+      </div>
+      <div id="modal-body"></div>
+    </dialog>
+    <p id="toast" role="status" hidden></p>
+  </body>
+</html>

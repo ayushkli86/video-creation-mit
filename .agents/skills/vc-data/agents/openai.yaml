@@ -1,0 +1,4 @@
+interface:
+  display_name: "One Number"
+  short_description: "Anchor a data film in a verifiable figure"
+  default_prompt: "Use $vc-data to plan a short film from my brief and compare two openings before creating a draft."

@@ -1,0 +1,435 @@
+#workspace-panel .motion-lab {
+  gap: 12px;
+}
+#workspace-panel .motion-actions {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: -12px 0 0;
+  padding: 8px 0;
+  background: color-mix(in srgb, var(--vc-black) 94%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--vc-raised);
+}
+#workspace-panel .motion-actions .quiet {
+  padding-inline: 7px;
+}
+#workspace-panel .motion-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  min-width: 0;
+}
+#workspace-panel .motion-status-frame,
+#workspace-panel .motion-status-select,
+#workspace-panel .motion-status-dirty {
+  font:
+    12px Mono,
+    monospace;
+  color: var(--vc-fg);
+}
+#workspace-panel .motion-status-frame {
+  color: var(--vc-link);
+}
+#workspace-panel .motion-status-dirty {
+  color: #ffd69e;
+}
+#workspace-panel .motion-transport,
+#workspace-panel .motion-editor {
+  padding: 15px 19px;
+  gap: 10px;
+}
+#workspace-panel .motion-controls > input {
+  flex: 1;
+  min-width: 100px;
+}
+#workspace-panel .motion-controls > .ws-field {
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+#workspace-panel .motion-controls .ws-field input {
+  width: 73px;
+  height: 30px;
+}
+#workspace-panel .motion-ruler {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 10px 6px;
+  background: var(--vc-black);
+  border: 1px solid var(--vc-rule);
+  border-radius: var(--vc-radius);
+}
+#workspace-panel .motion-ruler:focus-visible {
+  outline: 2px solid var(--vc-focus);
+  outline-offset: 1px;
+}
+#workspace-panel .motion-ruler-lane {
+  position: relative;
+  height: 28px;
+  cursor: pointer;
+  background: linear-gradient(var(--vc-rule), var(--vc-rule)) center / 100% 1px
+    no-repeat;
+}
+#workspace-panel .motion-ruler-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--vc-blue);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+#workspace-panel .motion-ruler-key {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: translate(-50%, -50%);
+}
+#workspace-panel .motion-ruler-key::after {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: 6px auto;
+  border: 1px solid #fafaff;
+  background: #fafaff;
+  transform: rotate(45deg);
+}
+#workspace-panel .motion-ruler-key[aria-pressed="true"] {
+  background: transparent;
+  border-color: transparent;
+}
+#workspace-panel .motion-ruler-key[aria-pressed="true"]::after {
+  background: #ffdf9a;
+  border-color: #ffdf9a;
+  box-shadow: 0 0 0 2px var(--vc-blue);
+}
+#workspace-panel .motion-ruler-ticks {
+  display: flex;
+  justify-content: space-between;
+  font:
+    11px Mono,
+    monospace;
+  color: var(--vc-label);
+}
+#workspace-panel .motion-lab-keys {
+  display: flex;
+  gap: 6px;
+  max-width: 100%;
+  overflow: auto;
+}
+#workspace-panel .motion-lab-key {
+  font:
+    12px Mono,
+    monospace;
+  white-space: nowrap;
+  min-height: 27px;
+  padding: 4px 9px;
+  background: var(--vc-field);
+  border: 1px solid var(--vc-border);
+  color: var(--vc-label);
+}
+#workspace-panel .motion-lab-key::before {
+  width: 11px;
+  height: 11px;
+}
+#workspace-panel .motion-lab [aria-pressed="true"] {
+  border: 1px solid var(--vc-link);
+  background: var(--vc-wash);
+  color: var(--vc-link);
+}
+#workspace-panel .motion-lab-key[aria-pressed="true"]::before {
+  background: #ffdf9a;
+}
+.motion-lab-readout {
+  font:
+    12px Mono,
+    monospace;
+  line-height: 1.55;
+  color: var(--vc-link);
+  white-space: pre-wrap;
+}
+.motion-lab-plots,
+.motion-lab-fields {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+.motion-lab-fields {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.motion-lab-fields.handles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.motion-chart {
+  min-width: 0;
+}
+#workspace-panel .motion-chart h3,
+#workspace-panel .motion-inspect h3 {
+  font-size: 13px;
+  font-weight: 530;
+  color: var(--vc-label);
+}
+#workspace-panel .motion-inspect {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+#workspace-panel .motion-lab-plot {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  align-self: center;
+  cursor: crosshair;
+  touch-action: none;
+  aspect-ratio: 1;
+  border: 1px solid var(--vc-border);
+  background: var(--vc-shell);
+  border-radius: var(--vc-radius);
+}
+#workspace-panel .motion-chart .ws-row {
+  gap: 5px;
+}
+#workspace-panel .motion-chart .ws-row button {
+  min-height: 30px;
+  color: var(--vc-label);
+  font-size: 12px;
+  padding: 4px 10px;
+}
+#workspace-panel .motion-lab input[type="number"] {
+  font:
+    12px Mono,
+    monospace;
+  padding: 6px;
+}
+#workspace-panel .motion-path {
+  cursor: grab;
+}
+#workspace-panel .motion-path:active {
+  cursor: grabbing;
+}
+#workspace-panel .motion-consequence {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--vc-outline);
+  border-radius: var(--vc-radius);
+  background: var(--vc-wash);
+  color: var(--vc-fg);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+#workspace-panel .motion-help {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 12px;
+  margin: 0;
+}
+#workspace-panel .motion-help dt {
+  font:
+    11px Mono,
+    monospace;
+  color: var(--vc-link);
+}
+#workspace-panel .motion-help dd {
+  margin: 0;
+  color: var(--vc-label);
+  font-size: 12.5px;
+}
+#workspace-panel .motion-guide summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--vc-label);
+}
+.motion-guide[open] > * {
+  margin-top: 9px;
+}
+#workspace-panel .motion-lab-plots {
+  align-items: start;
+}
+#workspace-panel .motion-chart {
+  align-items: stretch;
+  gap: 9px;
+}
+#workspace-panel .motion-chart h3 {
+  font-size: 15px;
+  color: var(--vc-fg);
+}
+#workspace-panel .motion-chart .ws-row {
+  justify-content: center;
+  gap: 6px;
+}
+#workspace-panel .motion-chart button[aria-pressed="true"] {
+  background: var(--vc-wash);
+  border-color: var(--vc-outline);
+  color: var(--vc-link);
+}
+#workspace-panel .motion-values {
+  padding: 14px;
+}
+#workspace-panel .motion-status {
+  margin-left: auto;
+  padding-inline: 10px;
+}
+@container (min-width: 895px) {
+  #workspace-panel .motion-lab {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(285px, 25cqw, 327px);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 12px;
+    row-gap: 10px;
+    align-items: start;
+  }
+  #workspace-panel .motion-actions {
+    grid-area: 1/1/2/-1;
+  }
+  #workspace-panel .motion-editor {
+    grid-area: 2/1/4/2;
+    padding: 14px;
+  }
+  #workspace-panel .motion-transport {
+    grid-area: 2/2;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  #workspace-panel .motion-values {
+    grid-area: 3/2;
+  }
+  #workspace-panel .motion-controls .ws-field input {
+    width: 53px;
+  }
+  #workspace-panel .motion-inspect .motion-lab-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #workspace-panel .motion-inspect .motion-lab-fields > :first-child {
+    grid-column: span 2;
+  }
+  #workspace-panel .motion-lab-plot {
+    max-width: min(100%, max(270px, calc(100dvh - 398px)));
+    margin: 4px auto;
+  }
+  .motion-transport .motion-lab-readout {
+    font-size: 11.5px;
+  }
+}
+@container (max-width:894px) {
+  #workspace-panel .motion-status {
+    order: 10;
+    width: 100%;
+    padding: 0;
+    gap: 5px 10px;
+  }
+  #workspace-panel .motion-lab-plot {
+    max-width: min(100%, 48dvh);
+  }
+  #workspace-panel .motion-actions {
+    gap: 6px;
+  }
+}
+@container (max-width:530px) {
+  #workspace-panel .motion-lab-plots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #workspace-panel .motion-actions .motion-status-select {
+    display: none;
+  }
+  #workspace-panel .motion-actions button.quiet {
+    width: 36px;
+    min-height: 44px;
+    font-size: 0;
+    gap: 0;
+  }
+  #workspace-panel .motion-actions button.quiet::before {
+    display: block;
+  }
+  #workspace-panel .motion-actions button:not(.quiet) {
+    min-height: 44px;
+  }
+  #workspace-panel .motion-chart .ws-row button {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 850px) {
+  .motion-lab-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .motion-lab-fields.handles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 555px) {
+  #workspace-panel .motion-actions .quiet {
+    padding: 2px 6px;
+  }
+  #workspace-panel .motion-actions .quiet::before {
+    display: none;
+  }
+  #workspace-panel .motion-transport,
+  #workspace-panel .motion-editor {
+    padding: 12px;
+  }
+  #workspace-panel .motion-actions .space {
+    display: none;
+  }
+  .motion-lab-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #workspace-panel .motion-help {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (min-width:895px) or (max-width:530px) {
+  #workspace-panel .motion-transport .motion-controls {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+  #workspace-panel .motion-controls > input {
+    grid-column: span 2;
+    min-width: 0;
+    width: 100%;
+  }
+  #workspace-panel .motion-controls > .ws-field {
+    grid-column: span 3;
+    justify-content: flex-end;
+  }
+  #workspace-panel .motion-controls > button:not(.square) {
+    grid-column: span 2;
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  #workspace-panel .motion-controls > button:not(.square)::before {
+    display: none;
+  }
+}
+@container (max-width:530px) {
+  #workspace-panel .motion-lab .motion-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 36px) minmax(0, 1fr) minmax(0, 0.84fr);
+    gap: 5px;
+  }
+  #workspace-panel .motion-lab .motion-actions .motion-status {
+    grid-column: 1/-1;
+  }
+  #workspace-panel .motion-lab .motion-actions > button:not(.quiet) {
+    padding-inline: 3px;
+    font-size: 12px;
+  }
+  #workspace-panel .motion-lab .motion-actions > button:not(.quiet)::before {
+    display: none;
+  }
+  #workspace-panel .motion-lab .motion-controls > button {
+    min-height: 42px;
+  }
+}
